@@ -3,6 +3,8 @@ name: NEXUS MARKET FLOW
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -39,7 +41,7 @@ jobs:
         run: |
           python main.py
 
-      - name: Save scanner state and website history
+      - name: Save scanner data
         run: |
           mkdir -p data
           touch data/state.json
@@ -51,7 +53,7 @@ jobs:
           git add data/state.json data/odds_history.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update NEXUS scanner data and odds history"
+            git commit -m "Update NEXUS odds history"
             git push
           else
             echo "No data changes to save."
