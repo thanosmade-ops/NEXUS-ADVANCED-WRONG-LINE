@@ -1,46 +1,51 @@
+
 name: NEXUS ADVANCED WRONG LINE ENGINE
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
 
-concurrency:
-  group: nexus-scanner
-  cancel-in-progress: false
-
 jobs:
   scanner:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Set up Python
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run NEXUS
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run scanner
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SPORT_KEYS: ${{ vars.SPORT_KEYS }}
-          ODDS_REGIONS: ${{ vars.ODDS_REGIONS }}
-          MIN_EDGE_PERCENT: ${{ vars.MIN_EDGE_PERCENT }}
-          MIN_BOOKMAKERS: ${{ vars.MIN_BOOKMAKERS }}
-          MAX_ALERTS_PER_RUN: ${{ vars.MAX_ALERTS_PER_RUN }}
         run: python main.py
-      - name: Save scanner history
-        if: always()
+
+      - name: Save scanner state
         run: |
+          mkdir -p data
+          if [ ! -f data/state.json ]; then
+            echo '{}' > data/state.json
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/state.json
-          git diff --cached --quiet || git commit -m "Update NEXUS scanner history"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update scanner state"
+            git push
+          else
+            echo "No state changes to save"
+          fi
