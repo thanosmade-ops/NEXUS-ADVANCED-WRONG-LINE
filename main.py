@@ -1,30 +1,40 @@
 
 import os
 import json
-import hashlib
 import logging
-from datetime import datetime, timezone
+import hashlib
 from pathlib import Path
-from statistics import median
+from datetime import datetime, timezone, timedelta
+from collections import defaultdict
 
 import requests
+
+# =========================================================
+# NEXUS SHARP ODDS MOVEMENT DETECTOR
+# Football | 7 countries | Prematch + Live
+# =========================================================
 
 BASE = Path(__file__).parent
 DATA = BASE / "data"
 DATA.mkdir(exist_ok=True)
 STATE_FILE = DATA / "state.json"
 
-ODDS_API_KEY = os.getenv("ODDS_API_KEY", "").strip()
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+API_KEY = os.getenv("ODDS_API_KEY", "").strip()
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
-REGIONS = os.getenv("ODDS_REGIONS", "eu,uk").strip()
-MIN_EDGE = float(os.getenv("MIN_EDGE_PERCENT", "8"))
-MIN_BOOKMAKERS = int(os.getenv("MIN_BOOKMAKERS", "3"))
-MAX_ALERTS = min(int(os.getenv("MAX_ALERTS_PER_RUN", "5")), 5)
-REQUEST_TIMEOUT = 25
+REGIONS = os.getenv("ODDS_REGIONS", "eu,uk")
+MARKETS = "h2h,spreads,totals"
 
-ALLOWED_COUNTRIES = {
+MIN_DROP_PERCENT = 10.0
+MIN_MOVING_BOOKMAKERS = 3
+MAX_ALERTS_PER_RUN = 5
+MAX_COMPARISON_AGE_MINUTES = 30
+ALERT_COOLDOWN_HOURS = 6
+
+BASE_URL = "https://api.the-odds-api.com/v4"
+
+COUNTRIES = {
     "CM": ["cameroon"],
     "UG": ["uganda"],
     "MX": ["mexico"],
@@ -34,8 +44,6 @@ ALLOWED_COUNTRIES = {
     "PY": ["paraguay"],
 }
 
-BASE_URL = "https://api.the-odds-api.com/v4"
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
@@ -43,60 +51,98 @@ logging.basicConfig(
 LOG = logging.getLogger("NEXUS")
 
 
+# =========================================================
+# STATE
+# =========================================================
+
 def load_state():
     try:
-        state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
-        state.setdefault("snapshots", {})
-        state.setdefault("sent", {})
-        return state
+        state = json.loads(
+            STATE_FILE.read_text(encoding="utf-8")
+        )
     except Exception:
-        return {"snapshots": {}, "sent": {}}
+        state = {}
+
+    state.setdefault("prices", {})
+    state.setdefault("alerts", {})
+    state.setdefault("competition_cursor", 0)
+
+    return state
 
 
 def save_state(state):
     STATE_FILE.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2),
+        json.dumps(state, indent=2, ensure_ascii=False),
         encoding="utf-8"
     )
 
 
+def utc_now():
+    return datetime.now(timezone.utc)
+
+
+def parse_time(value):
+    try:
+        return datetime.fromisoformat(
+            value.replace("Z", "+00:00")
+        )
+    except Exception:
+        return None
+
+
+# =========================================================
+# API
+# =========================================================
+
 def api_get(path, params=None):
-    if not ODDS_API_KEY:
-        raise RuntimeError("Missing ODDS_API_KEY GitHub Secret.")
+    if not API_KEY:
+        raise RuntimeError("Missing ODDS_API_KEY.")
 
     params = dict(params or {})
-    params["apiKey"] = ODDS_API_KEY
+    params["apiKey"] = API_KEY
 
     response = requests.get(
         BASE_URL + path,
         params=params,
-        timeout=REQUEST_TIMEOUT
+        timeout=30
     )
 
     if response.status_code == 401:
-        raise RuntimeError("The Odds API rejected ODDS_API_KEY.")
+        raise RuntimeError("Invalid Odds API key.")
+
     if response.status_code == 429:
-        raise RuntimeError("The Odds API quota/rate limit was reached.")
+        raise RuntimeError("Odds API rate limit reached.")
 
     response.raise_for_status()
 
-    remaining = response.headers.get("x-requests-remaining", "?")
-    used = response.headers.get("x-requests-used", "?")
-    LOG.info("The Odds API credits: remaining=%s used=%s", remaining, used)
+    remaining = response.headers.get(
+        "x-requests-remaining", "?"
+    )
+    used = response.headers.get(
+        "x-requests-used", "?"
+    )
+
+    LOG.info(
+        "API credits: remaining=%s used=%s",
+        remaining,
+        used
+    )
 
     return response.json()
 
 
-def get_allowed_sports():
-    """Discover only soccer competitions belonging to allowed countries."""
+# =========================================================
+# COUNTRY / COMPETITION FILTER
+# =========================================================
+
+def get_allowed_competitions():
     sports = api_get("/sports", {"all": "true"})
 
-    selected = []
+    allowed = []
 
     for sport in sports:
         key = str(sport.get("key", "")).lower()
         title = str(sport.get("title", "")).lower()
-        searchable = key + " " + title
 
         if not key.startswith("soccer_"):
             continue
@@ -104,335 +150,397 @@ def get_allowed_sports():
         if not sport.get("active", False):
             continue
 
-        for country_code, aliases in ALLOWED_COUNTRIES.items():
+        searchable = key + " " + title
+
+        for country, aliases in COUNTRIES.items():
             if any(alias in searchable for alias in aliases):
-                selected.append((key, country_code, sport.get("title", key)))
+                allowed.append({
+                    "key": key,
+                    "title": sport.get("title", key),
+                    "country": country
+                })
                 break
 
-    selected.sort(key=lambda item: (item[1], item[0]))
+    allowed.sort(
+        key=lambda item: (
+            item["country"],
+            item["key"]
+        )
+    )
 
     LOG.info(
         "Allowed countries: %s",
-        ", ".join(ALLOWED_COUNTRIES.keys())
+        ", ".join(COUNTRIES.keys())
     )
-    LOG.info("Allowed soccer competitions found: %d", len(selected))
 
-    for key, code, title in selected:
-        LOG.info("ALLOWED: %s | %s | %s", code, title, key)
+    LOG.info(
+        "Available allowed competitions: %d",
+        len(allowed)
+    )
+
+    for item in allowed:
+        LOG.info(
+            "ALLOWED: %s | %s",
+            item["country"],
+            item["title"]
+        )
+
+    return allowed
+
+
+def choose_competition(competitions, state):
+    if not competitions:
+        return None
+
+    cursor = state["competition_cursor"] % len(competitions)
+    selected = competitions[cursor]
+
+    state["competition_cursor"] = (
+        cursor + 1
+    ) % len(competitions)
 
     return selected
 
 
-def telegram(message):
-    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
-        LOG.warning("Telegram not configured.")
-        LOG.info("%s", message)
-        return
+# =========================================================
+# TELEGRAM
+# =========================================================
 
-    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+def telegram(message):
+    if not BOT_TOKEN or not CHAT_ID:
+        raise RuntimeError(
+            "Missing Telegram GitHub Secrets."
+        )
+
+    url = (
+        f"https://api.telegram.org/bot"
+        f"{BOT_TOKEN}/sendMessage"
+    )
 
     response = requests.post(
         url,
         json={
-            "chat_id": TELEGRAM_CHAT_ID,
+            "chat_id": CHAT_ID,
             "text": message,
             "disable_web_page_preview": True
         },
-        timeout=REQUEST_TIMEOUT
+        timeout=30
     )
 
     response.raise_for_status()
 
     result = response.json()
+
     if not result.get("ok"):
-        raise RuntimeError(f"Telegram error: {result}")
+        raise RuntimeError(
+            f"Telegram rejected message: {result}"
+        )
 
 
-def event_snapshot(event):
+# =========================================================
+# ODDS DATA
+# =========================================================
+
+def get_market_rows(event):
     rows = []
 
-    for book in event.get("bookmakers", []):
-        for market in book.get("markets", []):
+    for bookmaker in event.get("bookmakers", []):
+        book_name = bookmaker.get(
+            "title",
+            bookmaker.get("key", "Unknown")
+        )
+
+        book_key = bookmaker.get("key", book_name)
+
+        for market in bookmaker.get("markets", []):
+            market_key = market.get("key", "")
+
             for outcome in market.get("outcomes", []):
                 price = outcome.get("price")
 
-                if not isinstance(price, (int, float)) or price <= 1:
+                if not isinstance(price, (int, float)):
+                    continue
+
+                if price <= 1:
                     continue
 
                 rows.append({
-                    "book": book.get("title", book.get("key", "Unknown")),
-                    "book_key": book.get("key", ""),
-                    "market": market.get("key", ""),
-                    "point": market.get("point"),
+                    "book": book_name,
+                    "book_key": book_key,
+                    "market": market_key,
+                    "point": outcome.get("point"),
                     "name": outcome.get("name", ""),
-                    "description": outcome.get("description", ""),
+                    "description": outcome.get(
+                        "description", ""
+                    ),
                     "price": float(price)
                 })
 
     return rows
 
 
-def market_groups(rows):
-    groups = {}
-
-    for row in rows:
-        key = (
-            row["market"],
-            row["point"],
-            row["description"]
-        )
-        groups.setdefault(key, []).append(row)
-
-    return groups
+def make_price_key(event_id, row):
+    return "|".join([
+        str(event_id),
+        str(row["market"]),
+        str(row["point"]),
+        str(row["name"]),
+        str(row["description"]),
+        str(row["book_key"])
+    ])
 
 
-def calculate_fair(group, target_name):
-    by_book = {}
-
-    for row in group:
-        by_book.setdefault(row["book"], []).append(row)
-
-    estimates = []
-
-    for outcomes in by_book.values():
-        total = sum(
-            1 / item["price"]
-            for item in outcomes
-            if item["price"] > 1
-        )
-
-        if total <= 0:
-            continue
-
-        for item in outcomes:
-            if item["name"] == target_name:
-                estimates.append((1 / item["price"]) / total)
-                break
-
-    return (
-        median(estimates) if estimates else None,
-        len(estimates)
-    )
+def make_selection_key(event_id, row):
+    return "|".join([
+        str(event_id),
+        str(row["market"]),
+        str(row["point"]),
+        str(row["name"]),
+        str(row["description"])
+    ])
 
 
-def make_alerts(sport, country_code, event, rows, state):
-    alerts = []
+# =========================================================
+# MOVEMENT DETECTION
+# =========================================================
 
-    event_id = event.get("id", "")
-    home_away = (
+def detect_movements(event, competition, rows, state):
+    now = utc_now()
+    event_id = str(event.get("id", ""))
+
+    match = (
         f'{event.get("home_team", "?")} vs '
         f'{event.get("away_team", "?")}'
     )
-    commence = event.get("commence_time", "")
 
-    old = state["snapshots"].get(event_id, {})
-    old_prices = old.get("prices", {})
-    now_prices = {}
+    selections = defaultdict(list)
 
     for row in rows:
-        key = "|".join(map(str, [
-            row["book_key"],
-            row["market"],
-            row["point"],
-            row["name"],
-            row["description"]
-        ]))
-        now_prices[key] = row["price"]
+        selections[
+            make_selection_key(event_id, row)
+        ].append(row)
 
-    for (market, point, description), group in market_groups(rows).items():
-        books = len(set(row["book"] for row in group))
+    alerts = []
 
-        if books < MIN_BOOKMAKERS:
+    for selection_key, selection_rows in selections.items():
+        movements = []
+
+        for row in selection_rows:
+            price_key = make_price_key(event_id, row)
+            previous = state["prices"].get(price_key)
+
+            # Save the current value for the next scan.
+            old_price = None
+            old_time = None
+
+            if previous:
+                old_price = previous.get("price")
+                old_time = parse_time(
+                    previous.get("timestamp", "")
+                )
+
+            if (
+                old_price is not None
+                and old_time is not None
+                and old_price > 1
+            ):
+                age = now - old_time
+
+                if timedelta(0) <= age <= timedelta(
+                    minutes=MAX_COMPARISON_AGE_MINUTES
+                ):
+                    drop = (
+                        (old_price - row["price"])
+                        / old_price
+                    ) * 100
+
+                    if drop >= MIN_DROP_PERCENT:
+                        movements.append({
+                            "book": row["book"],
+                            "old": old_price,
+                            "new": row["price"],
+                            "drop": drop
+                        })
+
+            state["prices"][price_key] = {
+                "price": row["price"],
+                "timestamp": now.isoformat()
+            }
+
+        # Require at least 3 different bookmakers.
+        unique_books = {
+            movement["book"]
+            for movement in movements
+        }
+
+        if len(unique_books) < MIN_MOVING_BOOKMAKERS:
             continue
 
-        outcomes = sorted(set(row["name"] for row in group))
+        movements.sort(
+            key=lambda item: item["drop"],
+            reverse=True
+        )
 
-        for outcome in outcomes:
-            matching = [
-                row for row in group
-                if row["name"] == outcome
-            ]
+        representative = selection_rows[0]
 
-            if not matching:
-                continue
+        movement_text = "\n".join(
+            f'• {m["book"]}: '
+            f'{m["old"]:.2f} → {m["new"]:.2f} '
+            f'(-{m["drop"]:.1f}%)'
+            for m in movements[:10]
+        )
 
-            best = max(matching, key=lambda row: row["price"])
-            fair, sample = calculate_fair(group, outcome)
+        strongest = movements[0]["drop"]
 
-            if fair is None or sample < MIN_BOOKMAKERS:
-                continue
+        message = (
+            "🚨 NEXUS CONFIRMED ODDS MOVEMENT\n\n"
+            f'Country: {competition["country"]}\n'
+            f'Competition: {competition["title"]}\n'
+            f'Match: {match}\n'
+            f'Market: {representative["market"]}\n'
+            f'Line: {representative["point"] '
+            f'if representative["point"] is not None else "-"}\n'
+            f'Selection: {representative["name"]}\n\n'
+            f'Confirmed bookmakers: {len(unique_books)}\n'
+            f'Strongest drop: {strongest:.1f}%\n\n'
+            f'BOOKMAKER MOVEMENTS:\n{movement_text}\n\n'
+            f'Checked: {now.strftime("%H:%M:%S UTC")}\n'
+            '⚠️ Confirmed market movement, '
+            'not a guaranteed betting opportunity.'
+        )
 
-            fair_odds = 1 / fair
-            edge = (best["price"] * fair) - 1
-
-            if edge * 100 < MIN_EDGE:
-                continue
-
-            label = (
-                "POTENTIAL WRONG LINE / VALUE"
-                if point is not None
-                else "WRONG ODDS / VALUE"
-            )
-
-            alerts.append({
-                "priority": edge,
-                "text": (
-                    f"🧭 NEXUS {label}\n"
-                    f"Country: {country_code}\n"
-                    f"Competition: {sport}\n"
-                    f"Match: {home_away}\n"
-                    f"Market: {market} | Line: "
-                    f"{point if point is not None else '-'}\n"
-                    f"Selection: {outcome}"
-                    f"{' ' + str(description) if description else ''}\n"
-                    f"Best available: {best['price']:.2f} "
-                    f"({best['book']})\n"
-                    f"Market fair odds: {fair_odds:.2f}\n"
-                    f"Estimated edge: {edge * 100:.1f}%\n"
-                    f"Books in comparison: {sample}\n"
-                    f"Start: {commence}\n"
-                    "⚠️ Indicative market comparison, not guaranteed profit."
-                )
-            })
-
-    moved = []
-
-    for row in rows:
-        key = "|".join(map(str, [
-            row["book_key"],
-            row["market"],
-            row["point"],
-            row["name"],
-            row["description"]
-        ]))
-
-        before = old_prices.get(key)
-
-        if before and before > 1:
-            change = (row["price"] / before - 1) * 100
-
-            if abs(change) >= 8:
-                moved.append((abs(change), row, before, change))
-
-    for _, row, before, change in sorted(
-        moved,
-        key=lambda item: item[0],
-        reverse=True
-    )[:2]:
         alerts.append({
-            "priority": 0.01,
-            "text": (
-                f"📉 NEXUS ODDS MOVEMENT\n"
-                f"Country: {country_code}\n"
-                f"Competition: {sport}\n"
-                f"Match: {home_away}\n"
-                f"{row['market']} | {row['name']} | "
-                f"Line: {row['point']}\n"
-                f"{row['book']}: {before:.2f} → "
-                f"{row['price']:.2f} ({change:+.1f}%)\n"
-                "Movement detected between scanner runs."
-            )
+            "selection_key": selection_key,
+            "message": message,
+            "priority": strongest
         })
-
-    state["snapshots"][event_id] = {
-        "updated": datetime.now(timezone.utc).isoformat(),
-        "prices": now_prices
-    }
 
     return alerts
 
 
+# =========================================================
+# MAIN
+# =========================================================
+
 def run():
-    if not ODDS_API_KEY:
-        raise RuntimeError("Set ODDS_API_KEY in GitHub Secrets.")
+    LOG.info("NEXUS SHARP MOVEMENT ENGINE STARTING")
 
     state = load_state()
-    sent_count = 0
 
-    competitions = get_allowed_sports()
+    competitions = get_allowed_competitions()
 
     if not competitions:
         LOG.warning(
-            "No active competitions found for the allowed countries. "
-            "No alerts will be sent."
+            "No supported active competitions found "
+            "in the seven allowed countries."
         )
+        save_state(state)
+        return
 
-    for sport, country_code, title in competitions:
-        if sent_count >= MAX_ALERTS:
-            break
+    competition = choose_competition(
+        competitions,
+        state
+    )
 
-        try:
-            events = api_get(
-                f"/sports/{sport}/odds",
-                {
-                    "regions": REGIONS,
-                    "markets": "h2h,spreads,totals",
-                    "oddsFormat": "decimal",
-                    "dateFormat": "iso"
-                }
-            )
+    LOG.info(
+        "Selected competition: %s (%s)",
+        competition["title"],
+        competition["country"]
+    )
 
-        except Exception as error:
-            LOG.error("%s failed: %s", sport, error)
+    events = api_get(
+        f'/sports/{competition["key"]}/odds',
+        {
+            "regions": REGIONS,
+            "markets": MARKETS,
+            "oddsFormat": "decimal",
+            "dateFormat": "iso"
+        }
+    )
+
+    LOG.info(
+        "%s: %d events received",
+        competition["title"],
+        len(events)
+    )
+
+    all_alerts = []
+
+    for event in events:
+        rows = get_market_rows(event)
+
+        if not rows:
             continue
 
-        LOG.info(
-            "%s (%s): %d events received",
-            title,
-            country_code,
-            len(events)
+        alerts = detect_movements(
+            event,
+            competition,
+            rows,
+            state
         )
 
-        for event in events:
-            if sent_count >= MAX_ALERTS:
-                break
+        all_alerts.extend(alerts)
 
-            rows = event_snapshot(event)
+    all_alerts.sort(
+        key=lambda item: item["priority"],
+        reverse=True
+    )
 
-            alerts = make_alerts(
-                sport,
-                country_code,
-                event,
-                rows,
-                state
-            )
+    sent = 0
+    now = utc_now()
 
-            for alert in sorted(
-                alerts,
-                key=lambda item: item["priority"],
-                reverse=True
+    for alert in all_alerts:
+        if sent >= MAX_ALERTS_PER_RUN:
+            break
+
+        selection_key = alert["selection_key"]
+
+        previous_alert = state["alerts"].get(
+            selection_key
+        )
+
+        if previous_alert:
+            previous_time = parse_time(previous_alert)
+
+            if (
+                previous_time
+                and now - previous_time
+                < timedelta(hours=ALERT_COOLDOWN_HOURS)
             ):
-                if sent_count >= MAX_ALERTS:
-                    break
+                continue
 
-                fingerprint = hashlib.sha256(
-                    alert["text"].encode()
-                ).hexdigest()[:20]
+        telegram(alert["message"])
 
-                if fingerprint in state["sent"]:
-                    continue
+        state["alerts"][selection_key] = now.isoformat()
 
-                telegram(alert["text"])
+        sent += 1
 
-                state["sent"][fingerprint] = (
-                    datetime.now(timezone.utc).isoformat()
-                )
+    # Keep state file under control.
+    cutoff = now - timedelta(days=7)
 
-                sent_count += 1
+    cleaned_prices = {}
 
-    if len(state["sent"]) > 3000:
-        state["sent"] = dict(
-            list(state["sent"].items())[-2000:]
+    for key, value in state["prices"].items():
+        timestamp = parse_time(
+            value.get("timestamp", "")
         )
 
-    if len(state["snapshots"]) > 5000:
-        state["snapshots"] = dict(
-            list(state["snapshots"].items())[-3000:]
+        if timestamp and timestamp >= cutoff:
+            cleaned_prices[key] = value
+
+    state["prices"] = cleaned_prices
+
+    if len(state["alerts"]) > 3000:
+        state["alerts"] = dict(
+            list(state["alerts"].items())[-2000:]
         )
 
     save_state(state)
 
-    LOG.info("Finished. Alerts sent: %d", sent_count)
+    LOG.info(
+        "NEXUS FINISHED | alerts sent: %d",
+        sent
+    )
 
 
 if __name__ == "__main__":
