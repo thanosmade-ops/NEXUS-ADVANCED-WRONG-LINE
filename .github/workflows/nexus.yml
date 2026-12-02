@@ -1,13 +1,14 @@
-
 name: NEXUS MARKET FLOW
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */5 * * *"
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: nexus-scanner
@@ -16,6 +17,10 @@ concurrency:
 jobs:
   scanner:
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -44,8 +49,8 @@ jobs:
       - name: Save scanner data
         run: |
           mkdir -p data
-          touch data/state.json
-          touch data/odds_history.json
+          test -f data/state.json || echo "{}" > data/state.json
+          test -f data/odds_history.json || echo "[]" > data/odds_history.json
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -58,3 +63,15 @@ jobs:
           else
             echo "No data changes to save."
           fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
