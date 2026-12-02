@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS | Odds Movement Terminal</title>
+<style>
+:root {
+  --bg:#05070c;
+  --panel:#0b111c;
+  --panel2:#0e1725;
+  --line:#1b2b40;
+  --blue:#1977ff;
+  --cyan:#29d7ff;
+  --text:#edf5ff;
+  --muted:#8192a8;
+  --green:#21d49a;
+  --red:#ff5575;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+header{
+  padding:25px 5%;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:15px;
+  background:linear-gradient(110deg,#08101d,#05070c 65%);
+}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--cyan)}
+.sub{font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:5px}
+.status{font-size:11px;color:var(--green);letter-spacing:1px}
+.container{max-width:1450px;margin:auto;padding:28px 5%}
+h2{font-size:13px;letter-spacing:2px;color:#a8bdd5}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:14px;margin:20px 0 28px
+}
+.stat,.panel,.match{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:19px
+}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.stat .accent{color:var(--cyan)}
+.toolbar{
+ display:flex;gap:10px;flex-wrap:wrap;margin:20px 0
+}
+input,select{
+ background:var(--panel2);border:1px solid var(--line);
+ color:var(--text);padding:12px;border-radius:8px;
+ outline:none;min-width:150px
+}
+input{flex:1}
+button{
+ background:#10233d;color:#b9dfff;border:1px solid #244c79;
+ padding:11px 16px;border-radius:8px;cursor:pointer
+}
+button.active{background:#123d70;color:white;border-color:var(--blue)}
+.section-title{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:28px 0 14px;gap:10px;flex-wrap:wrap
+}
+#matches{display:grid;gap:13px}
+.match{padding:0;overflow:hidden}
+.match-head{
+ padding:17px 19px;display:flex;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;background:#0d1623
+}
+.teams{font-weight:750;font-size:16px}
+.meta{font-size:11px;color:var(--muted);margin-top:7px}
+.tag{
+ font-size:10px;letter-spacing:1px;padding:7px 10px;
+ border-radius:5px;background:#102d4b;color:var(--cyan);
+ height:max-content
+}
+.tag.live{background:#351321;color:#ff7791}
+.match-body{padding:18px}
+.selection{font-size:13px;color:#c5d8ed;margin-bottom:13px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:500}
+th,td{padding:11px 8px;border-bottom:1px solid #1b2939}
+td:last-child{font-weight:800;color:var(--cyan)}
+.drop{color:var(--red)!important}
+.up{color:var(--green)!important}
+.chart{
+ width:100%;height:130px;margin:12px 0 5px;
+ background:#08101a;border-radius:8px
+}
+.chart svg{width:100%;height:100%;overflow:visible}
+.empty{
+ padding:45px 20px;text-align:center;color:var(--muted);
+ background:var(--panel);border:1px dashed var(--line);
+ border-radius:12px
+}
+.footer{
+ text-align:center;color:#506178;font-size:10px;
+ padding:35px;letter-spacing:2px
+}
+@media(max-width:800px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .container{padding:20px 4%}
+}
+@media(max-width:450px){
+ .stats{gap:8px}.stat{padding:13px}
+ .stat strong{font-size:23px}
+ table{font-size:10px}
+ th,td{padding:9px 4px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="brand">NEXUS <span>ODDS</span></div>
+  <div class="sub">MARKET MOVEMENT TERMINAL</div>
+ </div>
+ <div class="status">● DATA TERMINAL</div>
+</header>
+
+<main class="container">
+
+ <h2>MARKET OVERVIEW</h2>
+
+ <div class="stats">
+  <div class="stat">
+   <small>TRACKED MATCHES</small>
+   <strong id="matchesCount">0</strong>
+  </div>
+  <div class="stat">
+   <small>ODDS SNAPSHOTS</small>
+   <strong id="snapshotsCount" class="accent">0</strong>
+  </div>
+  <div class="stat">
+   <small>BOOKMAKERS</small>
+   <strong id="booksCount">0</strong>
+  </div>
+  <div class="stat">
+   <small>LAST UPDATE</small>
+   <strong id="lastUpdate" style="font-size:16px">—</strong>
+  </div>
+ </div>
+
+ <div class="section-title">
+  <h2>DETECTED MATCHES & ODDS HISTORY</h2>
+  <button onclick="loadData()">↻ REFRESH DATA</button>
+ </div>
+
+ <div class="toolbar">
+  <input id="search" placeholder="Search match or competition..." oninput="render()">
+  <select id="country" onchange="render()">
+   <option value="">All countries</option>
+   <option value="CM">Cameroon</option>
+   <option value="UG">Uganda</option>
+   <option value="MX">Mexico</option>
+   <option value="IN">India</option>
+   <option value="ID">Indonesia</option>
+   <option value="CO">Colombia</option>
+   <option value="PY">Paraguay</option>
+  </select>
+  <select id="status" onchange="render()">
+   <option value="">All matches</option>
+   <option value="PREMATCH">Prematch</option>
+   <option value="LIVE">Live</option>
+  </select>
+ </div>
+
+ <div id="matches">
+  <div class="empty">Loading NEXUS market data...</div>
+ </div>
+
+</main>
+
+<div class="footer">NEXUS ADVANCED WRONG LINE ENGINE · MARKET DATA TERMINAL</div>
+
+<script>
+let snapshots = [];
+
+const countryNames = {
+ CM:"Cameroon", UG:"Uganda", MX:"Mexico",
+ IN:"India", ID:"Indonesia", CO:"Colombia",
+ PY:"Paraguay"
+};
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function dateText(value) {
+ if(!value) return "—";
+ const d = new Date(value);
+ return isNaN(d) ? "—" : d.toLocaleString();
+}
+
+async function loadData() {
+ const box = document.getElementById("matches");
+ box.innerHTML = '<div class="empty">Loading market history...</div>';
+
+ try {
+  const response = await fetch("./data/odds_history.json?t="+Date.now());
+  if(!response.ok) throw new Error("History file not found");
+
+  const data = await response.json();
+  snapshots = Array.isArray(data) ? data : (data.snapshots || []);
+
+  updateStats();
+  render();
+ } catch(error) {
+  box.innerHTML =
+   '<div class="empty">NO MARKET HISTORY AVAILABLE YET<br><br>' +
+   'The scanner must complete a run and save its first odds snapshot.</div>';
+ }
+}
+
+function updateStats() {
+ const matches = new Set(snapshots.map(x=>x.event_id));
+ const books = new Set();
+
+ snapshots.forEach(s=>(s.prices||[]).forEach(p=>books.add(p.book)));
+
+ document.getElementById("matchesCount").textContent=matches.size;
+ document.getElementById("snapshotsCount").textContent=snapshots.length;
+ document.getElementById("booksCount").textContent=books.size;
+
+ const latest = snapshots
+  .map(x=>x.timestamp)
+  .filter(Boolean)
+  .sort()
+  .pop();
+
+ document.getElementById("lastUpdate").textContent =
+  latest ? dateText(latest) : "—";
+}
+
+function groupMatches() {
+ const groups = new Map();
+
+ snapshots.forEach(s=>{
+  const key = String(s.event_id);
+  if(!groups.has(key)) groups.set(key,[]);
+  groups.get(key).push(s);
+ });
+
+ return [...groups.values()].map(items=>{
+  items.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+  return items;
+ }).sort((a,b)=>
+  new Date(b[b.length-1].timestamp)-new Date(a[a.length-1].timestamp)
+ );
+}
+
+function makeChart(values) {
+ const valid=values.filter(x=>Number.isFinite(Number(x)));
+ if(valid.length<2) return '<div class="meta">Collecting more snapshots for chart...</div>';
+
+ const min=Math.min(...valid);
+ const max=Math.max(...valid);
+ const range=max-min || 1;
+
+ const points=valid.map((v,i)=>{
+  const x=5+i*(290/(valid.length-1));
+  const y=110-((v-min)/range)*95;
+  return `${x},${y}`;
+ }).join(" ");
+
+ return `<div class="chart"><svg viewBox="0 0 300 125" preserveAspectRatio="none">
+ <line x1="5" y1="110" x2="295" y2="110" stroke="#1b2b40"/>
+ <polyline points="${points}" fill="none" stroke="#29d7ff"
+ stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg></div>`;
+}
+
+function render() {
+ const search=document.getElementById("search").value.toLowerCase();
+ const country=document.getElementById("country").value;
+ const status=document.getElementById("status").value;
+
+ const groups=groupMatches().filter(items=>{
+  const last=items[items.length-1];
+  const text=(last.home+" "+last.away+" "+last.competition).toLowerCase();
+
+  return (!search || text.includes(search))
+   && (!country || last.country===country)
+   && (!status || last.status===status);
+ });
+
+ const container=document.getElementById("matches");
+
+ if(!groups.length) {
+  container.innerHTML='<div class="empty">No matching matches found.</div>';
+  return;
+ }
+
+ container.innerHTML=groups.map(items=>{
+  const last=items[items.length-1];
+  const first=items[0];
+  const prices=last.prices||[];
+  const previous=items.length>1 ? items[items.length-2] : null;
+  const previousMap=new Map((previous?.prices||[]).map(p=>[
+   [p.book,p.market,p.selection,p.point].join("|"),p.price
+  ]));
+
+  const rows=prices.map(p=>{
+   const key=[p.book,p.market,p.selection,p.point].join("|");
+   const old=previousMap.get(key);
+   const change=old ? ((p.price-old)/old)*100 : null;
+   const cls=change===null ? "" : change<0 ? "drop" : change>0 ? "up" : "";
+   const movement=change===null ? "—" :
+    (change>0?"+":"")+change.toFixed(1)+"%";
+
+   return `<tr>
+    <td>${escapeHTML(p.book)}</td>
+    <td>${escapeHTML(p.market)}</td>
+    <td>${escapeHTML(p.selection)} ${p.point!==null && p.point!==undefined ? escapeHTML(p.point):""}</td>
+    <td>${old ? Number(old).toFixed(2):"—"}</td>
+    <td>${Number(p.price).toFixed(2)}</td>
+    <td class="${cls}">${movement}</td>
+   </tr>`;
+  }).join("");
+
+  const selected=prices[0]||{};
+  const sameSelection=items.flatMap(s=>(s.prices||[]))
+   .filter(p=>p.book===selected.book && p.market===selected.market &&
+    p.selection===selected.selection && p.point===selected.point);
+
+  const chart=makeChart(sameSelection.map(p=>Number(p.price)));
+
+  return `<article class="match">
+   <div class="match-head">
+    <div>
+     <div class="teams">${escapeHTML(last.home)} vs ${escapeHTML(last.away)}</div>
+     <div class="meta">${escapeHTML(countryNames[last.country]||last.country)} ·
+      ${escapeHTML(last.competition)} · ${dateText(last.commence_time)}</div>
+    </div>
+    <span class="tag ${last.status==="LIVE"?"live":""}">
+     ${escapeHTML(last.status||"UNKNOWN")}
+    </span>
+   </div>
+   <div class="match-body">
+    <div class="selection">LATEST BOOKMAKER ODDS · ${prices.length} PRICES</div>
+    <table>
+     <thead><tr>
+      <th>BOOKMAKER</th><th>MARKET</th><th>SELECTION</th>
+      <th>PREVIOUS</th><th>NOW</th><th>CHANGE</th>
+     </tr></thead>
+     <tbody>${rows}</tbody>
+    </table>
+    <div class="meta">PRICE HISTORY · ${escapeHTML(selected.book||"Selected bookmaker")}</div>
+    ${chart}
+    <div class="meta">First snapshot: ${dateText(first.timestamp)} ·
+     Latest snapshot: ${dateText(last.timestamp)} ·
+     Snapshots: ${items.length}</div>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+loadData();
+setInterval(loadData,60000);
+</script>
+</body>
+</html>
