@@ -2609,7 +2609,1280 @@
     "5037651467988b49647de79c0318705f|spreads|-0.25|Monterrey||pinnacle": {
       "price": 2.11,
       "timestamp": "2026-12-02T22:40:09.997000+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas|h2h|None|Cruz Azul": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas|h2h|None|Toluca": {
+      "price": 2.12,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas|h2h|None|Draw": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas|totals|2.5|Over": {
+      "price": 1.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas|totals|2.5|Under": {
+      "price": 2.15,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas_se|h2h|None|Cruz Azul": {
+      "price": 2.95,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas_se|h2h|None|Toluca": {
+      "price": 1.97,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas_se|h2h|None|Draw": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas_se|totals|3.5|Over": {
+      "price": 2.33,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|leovegas_se|totals|3.5|Under": {
+      "price": 1.49,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|h2h|None|Cruz Azul": {
+      "price": 3.17,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|h2h|None|Toluca": {
+      "price": 2.14,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|h2h|None|Draw": {
+      "price": 3.57,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|spreads|0.5|Cruz Azul": {
+      "price": 1.68,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|spreads|-0.5|Toluca": {
+      "price": 2.08,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|totals|2.5|Over": {
+      "price": 1.63,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|gtbets|totals|2.5|Under": {
+      "price": 2.18,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|h2h|None|Cruz Azul": {
+      "price": 3.24,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|h2h|None|Toluca": {
+      "price": 2.2,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|h2h|None|Draw": {
+      "price": 3.74,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|spreads|0.25|Cruz Azul": {
+      "price": 1.99,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|spreads|-0.25|Toluca": {
+      "price": 1.92,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|totals|2.75|Over": {
+      "price": 1.88,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pinnacle|totals|2.75|Under": {
+      "price": 2.02,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|sport888|h2h|None|Cruz Azul": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|sport888|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|sport888|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|williamhill|h2h|None|Cruz Azul": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|williamhill|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|williamhill|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|williamhill|totals|2.5|Over": {
+      "price": 1.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|williamhill|totals|2.5|Under": {
+      "price": 2.25,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|livescorebet|h2h|None|Cruz Azul": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|livescorebet|h2h|None|Toluca": {
+      "price": 2.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|livescorebet|h2h|None|Draw": {
+      "price": 3.45,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|h2h|None|Cruz Azul": {
+      "price": 3.12,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|h2h|None|Toluca": {
+      "price": 2.13,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|h2h|None|Draw": {
+      "price": 3.45,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|spreads|0.0|Cruz Azul": {
+      "price": 2.27,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|spreads|0.0|Toluca": {
+      "price": 1.57,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|totals|2.5|Over": {
+      "price": 1.58,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|onexbet|totals|2.5|Under": {
+      "price": 2.12,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betway|h2h|None|Cruz Azul": {
+      "price": 3.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betway|h2h|None|Toluca": {
+      "price": 2.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betway|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|h2h|None|Cruz Azul": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|h2h|None|Toluca": {
+      "price": 2.22,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|h2h|None|Draw": {
+      "price": 3.8,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|h2h_lay|None|Cruz Azul": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|h2h_lay|None|Toluca": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|h2h_lay|None|Draw": {
+      "price": 3.95,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|spreads|0.25|Cruz Azul": {
+      "price": 1.99,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|spreads|-0.25|Toluca": {
+      "price": 1.92,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|totals|2.5|Over": {
+      "price": 1.71,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|matchbook|totals|2.5|Under": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|h2h|None|Cruz Azul": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|h2h|None|Toluca": {
+      "price": 2.15,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|h2h|None|Draw": {
+      "price": 3.65,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|spreads|1.0|Cruz Azul": {
+      "price": 1.33,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|spreads|-1.0|Toluca": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|totals|3.0|Over": {
+      "price": 2.14,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|coolbet|totals|3.0|Under": {
+      "price": 1.72,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|virginbet|h2h|None|Cruz Azul": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|virginbet|h2h|None|Toluca": {
+      "price": 2.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|virginbet|h2h|None|Draw": {
+      "price": 3.45,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfred_uk|h2h|None|Cruz Azul": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfred_uk|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfred_uk|h2h|None|Draw": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_se|h2h|None|Cruz Azul": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_se|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_se|h2h|None|Draw": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_se|totals|3.5|Over": {
+      "price": 2.38,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_se|totals|3.5|Under": {
+      "price": 1.51,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|paddypower|h2h|None|Cruz Azul": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|paddypower|h2h|None|Toluca": {
+      "price": 2.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|paddypower|h2h|None|Draw": {
+      "price": 3.5,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pmu_fr|h2h|None|Cruz Azul": {
+      "price": 2.85,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pmu_fr|h2h|None|Toluca": {
+      "price": 1.92,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pmu_fr|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pmu_fr|totals|3.5|Over": {
+      "price": 2.25,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|pmu_fr|totals|3.5|Under": {
+      "price": 1.44,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|h2h|None|Cruz Azul": {
+      "price": 3.23,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|h2h|None|Toluca": {
+      "price": 2.18,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|h2h|None|Draw": {
+      "price": 3.75,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|spreads|0.5|Cruz Azul": {
+      "price": 1.69,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|spreads|-0.5|Toluca": {
+      "price": 2.18,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|totals|3.0|Over": {
+      "price": 2.06,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betonlineag|totals|3.0|Under": {
+      "price": 1.76,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|nordicbet|h2h|None|Cruz Azul": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|nordicbet|h2h|None|Toluca": {
+      "price": 2.15,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|nordicbet|h2h|None|Draw": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|nordicbet|totals|2.5|Over": {
+      "price": 1.68,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|nordicbet|totals|2.5|Under": {
+      "price": 2.12,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|smarkets|h2h|None|Cruz Azul": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|smarkets|h2h|None|Toluca": {
+      "price": 2.24,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|smarkets|h2h|None|Draw": {
+      "price": 3.85,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|smarkets|h2h_lay|None|Cruz Azul": {
+      "price": 3.35,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|smarkets|h2h_lay|None|Toluca": {
+      "price": 2.26,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|smarkets|h2h_lay|None|Draw": {
+      "price": 3.95,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|h2h|None|Cruz Azul": {
+      "price": 3.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|h2h|None|Toluca": {
+      "price": 2.11,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|h2h|None|Draw": {
+      "price": 3.45,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|spreads|0.0|Cruz Azul": {
+      "price": 2.27,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|spreads|0.0|Toluca": {
+      "price": 1.57,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|totals|3.5|Over": {
+      "price": 2.51,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|marathonbet|totals|3.5|Under": {
+      "price": 1.48,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_uk|h2h|None|Cruz Azul": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_uk|h2h|None|Toluca": {
+      "price": 2.24,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_uk|h2h|None|Draw": {
+      "price": 3.85,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_uk|h2h_lay|None|Cruz Azul": {
+      "price": 3.35,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_uk|h2h_lay|None|Toluca": {
+      "price": 2.28,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_uk|h2h_lay|None|Draw": {
+      "price": 3.95,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|grosvenor|h2h|None|Cruz Azul": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|grosvenor|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|grosvenor|h2h|None|Draw": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|grosvenor|totals|3.5|Over": {
+      "price": 2.38,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|grosvenor|totals|3.5|Under": {
+      "price": 1.51,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_sb_uk|h2h|None|Cruz Azul": {
+      "price": 3.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_sb_uk|h2h|None|Toluca": {
+      "price": 2.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_sb_uk|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_nl|h2h|None|Cruz Azul": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_nl|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_nl|h2h|None|Draw": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_nl|totals|3.5|Over": {
+      "price": 2.38,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_nl|totals|3.5|Under": {
+      "price": 1.51,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betsson|h2h|None|Cruz Azul": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betsson|h2h|None|Toluca": {
+      "price": 2.15,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betsson|h2h|None|Draw": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betsson|totals|2.5|Over": {
+      "price": 1.68,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betsson|totals|2.5|Under": {
+      "price": 2.12,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|casumo|h2h|None|Cruz Azul": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|casumo|h2h|None|Toluca": {
+      "price": 2.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|casumo|h2h|None|Draw": {
+      "price": 3.5,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|casumo|totals|2.75|Over": {
+      "price": 1.8,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|casumo|totals|2.75|Under": {
+      "price": 1.95,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|boylesports|h2h|None|Cruz Azul": {
+      "price": 2.88,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|boylesports|h2h|None|Toluca": {
+      "price": 2.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|boylesports|h2h|None|Draw": {
+      "price": 3.5,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_eu|h2h|None|Cruz Azul": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_eu|h2h|None|Toluca": {
+      "price": 2.24,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_eu|h2h|None|Draw": {
+      "price": 3.85,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_eu|h2h_lay|None|Cruz Azul": {
+      "price": 3.35,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_eu|h2h_lay|None|Toluca": {
+      "price": 2.28,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betfair_ex_eu|h2h_lay|None|Draw": {
+      "price": 3.95,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betclic_fr|h2h|None|Cruz Azul": {
+      "price": 2.93,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betclic_fr|h2h|None|Toluca": {
+      "price": 2.03,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betclic_fr|h2h|None|Draw": {
+      "price": 3.48,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betano_uk|h2h|None|Cruz Azul": {
+      "price": 2.75,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betano_uk|h2h|None|Toluca": {
+      "price": 2.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betano_uk|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betvictor|h2h|None|Cruz Azul": {
+      "price": 2.75,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betvictor|h2h|None|Toluca": {
+      "price": 2.0,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|betvictor|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|skybet|h2h|None|Cruz Azul": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|skybet|h2h|None|Toluca": {
+      "price": 2.05,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|skybet|h2h|None|Draw": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_uk|h2h|None|Cruz Azul": {
+      "price": 3.1,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_uk|h2h|None|Toluca": {
+      "price": 2.15,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "6faaa0ef79c0f190b583f11f7df6181b|unibet_uk|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239281+00:00"
+    },
+    "5037651467988b49647de79c0318705f|boylesports|h2h|None|Guadalajara": {
+      "price": 2.75,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|boylesports|h2h|None|Monterrey": {
+      "price": 2.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|boylesports|h2h|None|Draw": {
+      "price": 3.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betsson|h2h|None|Guadalajara": {
+      "price": 2.95,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betsson|h2h|None|Monterrey": {
+      "price": 2.32,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betsson|h2h|None|Draw": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betsson|totals|2.5|Over": {
+      "price": 1.92,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betsson|totals|2.5|Under": {
+      "price": 1.82,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas|h2h|None|Guadalajara": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas|h2h|None|Draw": {
+      "price": 3.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas|totals|2.5|Over": {
+      "price": 1.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas|totals|2.5|Under": {
+      "price": 1.77,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|casumo|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|casumo|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|casumo|h2h|None|Draw": {
+      "price": 3.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|casumo|totals|2.5|Over": {
+      "price": 1.91,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|casumo|totals|2.5|Under": {
+      "price": 1.75,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|nordicbet|h2h|None|Guadalajara": {
+      "price": 2.95,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|nordicbet|h2h|None|Monterrey": {
+      "price": 2.32,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|nordicbet|h2h|None|Draw": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|nordicbet|totals|2.5|Over": {
+      "price": 1.92,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|nordicbet|totals|2.5|Under": {
+      "price": 1.82,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|paddypower|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|paddypower|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|paddypower|h2h|None|Draw": {
+      "price": 3.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_sb_uk|h2h|None|Guadalajara": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_sb_uk|h2h|None|Monterrey": {
+      "price": 2.38,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_sb_uk|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|skybet|h2h|None|Guadalajara": {
+      "price": 2.75,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|skybet|h2h|None|Monterrey": {
+      "price": 2.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|skybet|h2h|None|Draw": {
+      "price": 3.1,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_uk|h2h|None|Guadalajara": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_uk|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_uk|h2h|None|Draw": {
+      "price": 3.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_uk|h2h|None|Guadalajara": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_uk|h2h|None|Monterrey": {
+      "price": 2.58,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_uk|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_uk|h2h_lay|None|Guadalajara": {
+      "price": 2.98,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_uk|h2h_lay|None|Monterrey": {
+      "price": 2.62,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_uk|h2h_lay|None|Draw": {
+      "price": 3.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_eu|h2h|None|Guadalajara": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_eu|h2h|None|Monterrey": {
+      "price": 2.58,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_eu|h2h|None|Draw": {
+      "price": 3.6,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_eu|h2h_lay|None|Guadalajara": {
+      "price": 2.98,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_eu|h2h_lay|None|Monterrey": {
+      "price": 2.62,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfair_ex_eu|h2h_lay|None|Draw": {
+      "price": 3.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|sport888|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|sport888|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|sport888|h2h|None|Draw": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|williamhill|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|williamhill|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|williamhill|h2h|None|Draw": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|williamhill|totals|2.5|Over": {
+      "price": 1.95,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|williamhill|totals|2.5|Under": {
+      "price": 1.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|h2h|None|Guadalajara": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|h2h|None|Monterrey": {
+      "price": 2.28,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|h2h|None|Draw": {
+      "price": 3.53,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|spreads|0.0|Guadalajara": {
+      "price": 2.18,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|spreads|0.0|Monterrey": {
+      "price": 1.65,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|totals|2.5|Over": {
+      "price": 1.91,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betonlineag|totals|2.5|Under": {
+      "price": 1.86,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas_se|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas_se|h2h|None|Monterrey": {
+      "price": 2.28,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas_se|h2h|None|Draw": {
+      "price": 3.15,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas_se|totals|2.5|Over": {
+      "price": 1.83,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|leovegas_se|totals|2.5|Under": {
+      "price": 1.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|livescorebet|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|livescorebet|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|livescorebet|h2h|None|Draw": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|virginbet|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|virginbet|h2h|None|Monterrey": {
+      "price": 2.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|virginbet|h2h|None|Draw": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pmu_fr|h2h|None|Guadalajara": {
+      "price": 2.6,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pmu_fr|h2h|None|Monterrey": {
+      "price": 2.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pmu_fr|h2h|None|Draw": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pmu_fr|totals|2.5|Over": {
+      "price": 1.78,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pmu_fr|totals|2.5|Under": {
+      "price": 1.74,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_se|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_se|h2h|None|Monterrey": {
+      "price": 2.35,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_se|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_se|totals|2.5|Over": {
+      "price": 1.87,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_se|totals|2.5|Under": {
+      "price": 1.83,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|grosvenor|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|grosvenor|h2h|None|Monterrey": {
+      "price": 2.35,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|grosvenor|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|grosvenor|totals|2.5|Over": {
+      "price": 1.87,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|grosvenor|totals|2.5|Under": {
+      "price": 1.83,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_nl|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_nl|h2h|None|Monterrey": {
+      "price": 2.35,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_nl|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_nl|totals|2.5|Over": {
+      "price": 1.87,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|unibet_nl|totals|2.5|Under": {
+      "price": 1.83,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|h2h|None|Guadalajara": {
+      "price": 2.97,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|h2h|None|Monterrey": {
+      "price": 2.41,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|h2h|None|Draw": {
+      "price": 3.29,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|spreads|0.5|Guadalajara": {
+      "price": 1.6,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|spreads|-0.5|Monterrey": {
+      "price": 2.31,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|totals|2.5|Over": {
+      "price": 1.92,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|gtbets|totals|2.5|Under": {
+      "price": 1.86,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betway|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betway|h2h|None|Monterrey": {
+      "price": 2.38,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betway|h2h|None|Draw": {
+      "price": 3.4,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|h2h|None|Guadalajara": {
+      "price": 2.9,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|h2h|None|Monterrey": {
+      "price": 2.5,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|h2h|None|Draw": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|h2h_lay|None|Guadalajara": {
+      "price": 3.05,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|h2h_lay|None|Monterrey": {
+      "price": 2.58,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|h2h_lay|None|Draw": {
+      "price": 3.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|spreads|0.0|Guadalajara": {
+      "price": 2.1,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|spreads|0.0|Monterrey": {
+      "price": 1.83,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|totals|2.5|Over": {
+      "price": 2.04,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|matchbook|totals|2.5|Under": {
+      "price": 1.86,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|smarkets|h2h|None|Guadalajara": {
+      "price": 2.88,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|smarkets|h2h|None|Monterrey": {
+      "price": 2.52,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|smarkets|h2h|None|Draw": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|smarkets|h2h_lay|None|Guadalajara": {
+      "price": 3.0,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|smarkets|h2h_lay|None|Monterrey": {
+      "price": 2.62,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|smarkets|h2h_lay|None|Draw": {
+      "price": 3.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|h2h|None|Guadalajara": {
+      "price": 2.98,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|h2h|None|Monterrey": {
+      "price": 2.36,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|h2h|None|Draw": {
+      "price": 3.45,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|spreads|1.0|Guadalajara": {
+      "price": 1.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|spreads|-1.0|Monterrey": {
+      "price": 3.55,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|totals|2.5|Over": {
+      "price": 1.97,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|coolbet|totals|2.5|Under": {
+      "price": 1.84,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betclic_fr|h2h|None|Guadalajara": {
+      "price": 2.82,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betclic_fr|h2h|None|Monterrey": {
+      "price": 2.15,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betclic_fr|h2h|None|Draw": {
+      "price": 3.12,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|h2h|None|Guadalajara": {
+      "price": 2.92,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|h2h|None|Monterrey": {
+      "price": 2.43,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|h2h|None|Draw": {
+      "price": 3.42,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|spreads|0.25|Guadalajara": {
+      "price": 1.79,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|spreads|-0.25|Monterrey": {
+      "price": 2.11,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|totals|2.5|Over": {
+      "price": 2.01,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|pinnacle|totals|2.5|Under": {
+      "price": 1.85,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|h2h|None|Guadalajara": {
+      "price": 2.86,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|h2h|None|Monterrey": {
+      "price": 2.36,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|h2h|None|Draw": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|spreads|0.0|Guadalajara": {
+      "price": 2.04,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|spreads|0.0|Monterrey": {
+      "price": 1.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|totals|2.5|Over": {
+      "price": 1.93,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|marathonbet|totals|2.5|Under": {
+      "price": 1.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|h2h|None|Guadalajara": {
+      "price": 2.89,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|h2h|None|Monterrey": {
+      "price": 2.38,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|h2h|None|Draw": {
+      "price": 3.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|spreads|0.0|Guadalajara": {
+      "price": 2.04,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|spreads|0.0|Monterrey": {
+      "price": 1.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|totals|2.5|Over": {
+      "price": 1.93,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|onexbet|totals|2.5|Under": {
+      "price": 1.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfred_uk|h2h|None|Guadalajara": {
+      "price": 2.8,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfred_uk|h2h|None|Monterrey": {
+      "price": 2.25,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betfred_uk|h2h|None|Draw": {
+      "price": 3.1,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betano_uk|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betano_uk|h2h|None|Monterrey": {
+      "price": 2.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betano_uk|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betvictor|h2h|None|Guadalajara": {
+      "price": 2.7,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betvictor|h2h|None|Monterrey": {
+      "price": 2.2,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
+    },
+    "5037651467988b49647de79c0318705f|betvictor|h2h|None|Draw": {
+      "price": 3.3,
+      "timestamp": "2026-12-02T22:45:29.239617+00:00"
     }
   },
-  "alerts": {}
+  "alerts": {},
+  "last_run": "2026-12-02T22:45:29.239812+00:00"
 }
