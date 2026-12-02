@@ -1,11 +1,15 @@
 
-name: NEXUS ADVANCED WRONG LINE ENGINE
+name: NEXUS MARKET FLOW
 
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: nexus-scanner
+  cancel-in-progress: false
 
 jobs:
   scanner:
@@ -27,25 +31,28 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run scanner
+      - name: Run NEXUS scanner
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python main.py
+        run: |
+          python main.py
 
-      - name: Save scanner state
+      - name: Save scanner state and website history
         run: |
           mkdir -p data
-          if [ ! -f data/state.json ]; then
-            echo '{}' > data/state.json
-          fi
+          touch data/state.json
+          touch data/odds_history.json
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/state.json
+
+          git add data/state.json data/odds_history.json
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update scanner state"
+            git commit -m "Update NEXUS scanner data and odds history"
             git push
           else
-            echo "No state changes to save"
+            echo "No data changes to save."
           fi
