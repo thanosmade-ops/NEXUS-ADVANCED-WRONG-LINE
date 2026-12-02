@@ -25,16 +25,13 @@ MAX_ALERTS = min(int(os.getenv("MAX_ALERTS_PER_RUN", "5")), 5)
 REQUEST_TIMEOUT = 25
 
 ALLOWED_COUNTRIES = {
-    "BR": ["brazil", "brasil"],
-    "MN": ["mongolia"],
+    "CM": ["cameroon"],
+    "UG": ["uganda"],
+    "MX": ["mexico"],
     "IN": ["india"],
+    "ID": ["indonesia"],
     "CO": ["colombia"],
-    "EG": ["egypt"],
-    "EC": ["ecuador"],
-    "JP": ["japan"],
     "PY": ["paraguay"],
-    "GR": ["greece"],
-    "UY": ["uruguay"],
 }
 
 BASE_URL = "https://api.the-odds-api.com/v4"
