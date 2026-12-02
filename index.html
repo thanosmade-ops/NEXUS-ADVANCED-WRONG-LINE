@@ -1,841 +1,446 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070b12">
-<title>NEXUS ODDS | Market Movement Terminal</title>
-
+<title>NEXUS ODDS | Trading Dashboard</title>
 <style>
 :root {
-  --bg:#070b12;
-  --panel:#0d1420;
-  --panel2:#111c2b;
-  --border:#1d2b3d;
-  --text:#edf5ff;
-  --muted:#8294aa;
-  --blue:#2685ff;
-  --cyan:#35d5f5;
-  --green:#21d69a;
-  --red:#ff6478;
-  --yellow:#f6c65b;
+  --bg:#070b12;--panel:#0d1521;--panel2:#111d2b;
+  --border:#1d2c40;--text:#edf5ff;--muted:#8294aa;
+  --blue:#2685ff;--cyan:#35d5f5;--green:#20d69a;
+  --red:#ff6478;--yellow:#f6c65b;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
-button,input,select { font:inherit; }
-button { cursor:pointer; }
-.app { max-width:1450px; margin:auto; padding:26px 22px 60px; }
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  margin-bottom:28px;
-  flex-wrap:wrap;
-}
-.brand { display:flex; align-items:center; gap:14px; }
-.logo {
-  width:48px;
-  height:48px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#1478ff,#27d4ee);
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  font-weight:900;
-  color:#fff;
-  box-shadow:0 0 28px #168cff33;
-}
-.brand h1 { font-size:23px; letter-spacing:2px; margin:0; }
-.brand p {
-  margin:5px 0 0;
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:2px;
-}
-.connection {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  border:1px solid var(--border);
-  padding:10px 14px;
-  border-radius:30px;
-  color:var(--green);
-  font-size:11px;
-  letter-spacing:1px;
-  background:#0b1718;
-}
-.dot {
-  width:7px;
-  height:7px;
-  background:var(--green);
-  border-radius:50%;
-  box-shadow:0 0 10px var(--green);
-}
-.section-title {
-  font-size:12px;
-  letter-spacing:1.8px;
-  color:var(--muted);
-  margin:0 0 14px;
-  font-weight:700;
-}
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  margin-bottom:28px;
-}
-.stat {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:18px 19px;
-}
-.stat span {
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1.3px;
-}
-.stat strong {
-  display:block;
-  font-size:27px;
-  margin-top:8px;
-}
-.stat small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:5px;
-}
-.filters {
-  display:grid;
-  grid-template-columns:minmax(200px,1fr) 170px 170px auto;
-  gap:10px;
-  margin-bottom:16px;
-}
-input,select {
-  width:100%;
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:var(--text);
-  padding:13px 14px;
-  border-radius:9px;
-  outline:none;
-}
-input:focus,select:focus { border-color:var(--blue); }
-.refresh {
-  border:0;
-  background:var(--blue);
-  color:white;
-  padding:0 19px;
-  border-radius:9px;
-  font-weight:700;
-}
-.refresh:hover { background:#4596ff; }
-.updated {
-  color:var(--muted);
-  font-size:11px;
-  margin:0 0 18px;
-}
-.match-list { display:grid; gap:13px; }
-.match {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  overflow:hidden;
-}
-.match-top {
-  padding:18px;
-  display:grid;
-  grid-template-columns:minmax(200px,1.4fr) minmax(230px,1fr) auto;
-  align-items:center;
-  gap:20px;
-  cursor:pointer;
-}
-.match-top:hover { background:#101b29; }
-.league {
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:1.2px;
-  margin-bottom:9px;
-}
-.teams { font-size:17px; font-weight:750; line-height:1.4; }
-.match-time { color:var(--muted); font-size:11px; margin-top:7px; }
-.status {
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:5px;
-  font-size:9px;
-  letter-spacing:1px;
-  font-weight:800;
-  background:#10233a;
-  color:#54b9ff;
-}
-.status.live { background:#32151e; color:#ff7789; }
-.quick-odds { display:flex; gap:9px; }
-.odd {
-  flex:1;
-  text-align:center;
-  background:var(--panel2);
-  border:1px solid var(--border);
-  padding:10px 7px;
-  border-radius:8px;
-}
-.odd label {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  margin-bottom:6px;
-}
-.odd strong { font-size:15px; }
-.open-label { font-size:10px; color:var(--cyan); white-space:nowrap; }
-.details {
-  display:none;
-  border-top:1px solid var(--border);
-  padding:19px;
-}
-.match.expanded .details { display:block; }
-.detail-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-.detail-heading h3 { margin:0; font-size:13px; letter-spacing:1px; }
-.detail-heading span { font-size:10px; color:var(--muted); }
-.detail-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
-.detail-filters select {
-  width:auto;
-  min-width:145px;
-  padding:9px;
-  font-size:11px;
-}
-.table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:9px; }
-table { width:100%; border-collapse:collapse; min-width:650px; }
-th {
-  text-align:left;
-  padding:12px 13px;
-  background:#111d2b;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-td { padding:11px 13px; border-top:1px solid #1a2838; font-size:11px; }
-tr:hover td { background:#101b29; }
-.price { font-weight:750; font-size:12px; }
-.change-down { color:var(--red); font-weight:750; }
-.change-up { color:var(--green); font-weight:750; }
-.no-change { color:var(--muted); }
-.chart-area {
-  margin-top:17px;
-  background:#0a111c;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:15px;
-}
-.chart-head {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.chart-head strong { font-size:12px; }
-.chart-head span { font-size:10px; color:var(--muted); }
-canvas { width:100%; height:160px; display:block; margin-top:10px; }
-.empty {
-  text-align:center;
-  padding:55px 20px;
-  background:var(--panel);
-  border:1px dashed var(--border);
-  border-radius:13px;
-  color:var(--muted);
-}
-.empty strong {
-  display:block;
-  color:var(--text);
-  margin-bottom:8px;
-}
-.footer {
-  margin-top:35px;
-  border-top:1px solid var(--border);
-  padding-top:17px;
-  color:#62748a;
-  font-size:10px;
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-@media(max-width:850px) {
-  .stats { grid-template-columns:repeat(2,1fr); }
-  .filters { grid-template-columns:1fr 1fr; }
-  .match-top { grid-template-columns:1fr auto; }
-  .quick-odds { grid-column:1/-1; grid-row:2; }
-  .open-label { grid-column:2; grid-row:1; }
-}
-@media(max-width:520px) {
-  .app { padding:18px 12px 40px; }
-  .brand h1 { font-size:19px; }
-  .stats { gap:8px; }
-  .stat { padding:14px; }
-  .stat strong { font-size:23px; }
-  .filters { grid-template-columns:1fr 1fr; }
-  .filters input { grid-column:1/-1; }
-  .refresh { padding:12px; }
-  .teams { font-size:15px; }
-  .match-top { padding:14px; gap:12px; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.app{max-width:1450px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(135deg,#1478ff,#27d4ee);display:grid;place-items:center;font-size:23px;font-weight:900}
+.brand h1{font-size:21px;letter-spacing:2px;margin:0}
+.brand p{font-size:10px;color:var(--cyan);letter-spacing:2px;margin:5px 0 0}
+.connection{font-size:10px;color:var(--green);border:1px solid #1d443e;background:#0b1918;padding:9px 13px;border-radius:30px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:23px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:14px 16px}
+.stat label{font-size:9px;color:var(--muted);letter-spacing:1.2px}
+.stat strong{display:block;font-size:24px;margin-top:7px}
+.stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.section-title{font-size:11px;letter-spacing:1.6px;color:var(--muted);margin:0 0 12px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+input,select{background:var(--panel);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:11px 12px;outline:none}
+input{flex:1;min-width:190px}
+select{min-width:130px}
+button{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+#updateText{font-size:10px;color:var(--muted);margin:0 0 12px}
+.matches{display:grid;gap:10px}
+.match{border:1px solid var(--border);background:var(--panel);border-radius:12px;overflow:hidden}
+.match-top{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(210px,1fr) 100px;align-items:center;gap:15px;padding:14px 16px;cursor:pointer}
+.match-top:hover{background:#101b29}
+.league{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:6px}
+.teams{font-size:15px;font-weight:750}
+.match-time{font-size:10px;color:var(--muted);margin-top:5px}
+.odds{display:flex;gap:7px}
+.odd{flex:1;background:var(--panel2);border:1px solid var(--border);padding:8px 5px;text-align:center;border-radius:7px}
+.odd label{display:block;font-size:8px;color:var(--muted);margin-bottom:5px}
+.odd strong{font-size:14px}
+.match-meta{text-align:right}
+.status{font-size:9px;color:#58baff;background:#10243a;padding:5px 8px;border-radius:5px}
+.status.live{color:#ff8494;background:#32151e}
+.open{font-size:9px;color:var(--cyan);margin-top:9px}
+.movement{font-size:10px;font-weight:700;margin-top:6px}
+.down{color:var(--red)}.up{color:var(--green)}
+.details{display:none;border-top:1px solid var(--border);padding:16px}
+.match.expanded .details{display:block}
+.chart-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chart-toolbar select{font-size:10px;padding:9px;min-width:120px}
+.chart-title{font-size:11px;color:var(--muted);margin-right:auto;letter-spacing:1px}
+.chart-box{position:relative;background:#09111c;border:1px solid var(--border);border-radius:10px;padding:12px}
+.chart-box canvas{width:100%;height:260px;display:block;cursor:crosshair}
+.tooltip{display:none;position:absolute;z-index:5;pointer-events:none;background:#17283b;border:1px solid #34516e;border-radius:8px;padding:9px 12px;font-size:11px;line-height:1.7;box-shadow:0 8px 25px #0008;white-space:nowrap}
+.chart-note{font-size:10px;color:var(--muted);margin-top:9px}
+.price-table{margin-top:13px;overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-size:10px}
+th{color:var(--muted);background:var(--panel2);font-size:9px;letter-spacing:1px}
+td.price{font-weight:800;font-size:12px}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:10px;background:var(--panel)}
+.footer{border-top:1px solid var(--border);margin-top:28px;padding-top:15px;color:#62748a;font-size:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:750px){
+ .app{padding:14px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .match-top{grid-template-columns:1fr auto;gap:10px}
+ .odds{grid-column:1/-1;grid-row:2}
+ .match-meta{grid-column:2;grid-row:1}
+ .chart-box canvas{height:220px}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
-  <div class="brand">
-    <div class="logo">N</div>
-    <div>
-      <h1>NEXUS ODDS</h1>
-      <p>MARKET MOVEMENT TERMINAL</p>
-    </div>
-  </div>
-  <div class="connection">
-    <span class="dot"></span>
-    DATA TERMINAL
-  </div>
+ <div class="brand">
+  <div class="logo">N</div>
+  <div><h1>NEXUS ODDS</h1><p>MARKET MOVEMENT TERMINAL</p></div>
+ </div>
+ <div class="connection"><span class="dot"></span>DATA CONNECTED</div>
 </header>
 
-<h2 class="section-title">MARKET OVERVIEW</h2>
-
 <section class="stats">
-  <div class="stat">
-    <span>TRACKED MATCHES</span>
-    <strong id="matchCount">0</strong>
-    <small>Matches in history</small>
-  </div>
-  <div class="stat">
-    <span>ODDS SNAPSHOTS</span>
-    <strong id="snapshotCount">0</strong>
-    <small>Recorded updates</small>
-  </div>
-  <div class="stat">
-    <span>BOOKMAKERS</span>
-    <strong id="bookCount">0</strong>
-    <small>Unique bookmakers</small>
-  </div>
-  <div class="stat">
-    <span>LAST UPDATE</span>
-    <strong id="lastUpdate" style="font-size:14px">—</strong>
-    <small>Latest recorded data</small>
-  </div>
+ <div class="stat"><label>TRACKED MATCHES</label><strong id="matchCount">0</strong><small>Unique matches</small></div>
+ <div class="stat"><label>ODDS SNAPSHOTS</label><strong id="snapshotCount">0</strong><small>Recorded updates</small></div>
+ <div class="stat"><label>BOOKMAKERS</label><strong id="bookCount">0</strong><small>Unique bookmakers</small></div>
+ <div class="stat"><label>LAST UPDATE</label><strong id="lastUpdate" style="font-size:13px">—</strong><small>Latest recorded data</small></div>
 </section>
 
-<h2 class="section-title">MATCHES & ODDS HISTORY</h2>
-
-<div class="filters">
-  <input id="search" placeholder="Search match or competition...">
-  <select id="country">
-    <option value="">All countries</option>
-  </select>
-  <select id="status">
-    <option value="">All matches</option>
-    <option value="PREMATCH">Prematch</option>
-    <option value="LIVE">Live</option>
-  </select>
-  <button class="refresh" id="refresh">↻ REFRESH DATA</button>
+<h2 class="section-title">MATCH TRADING DASHBOARD</h2>
+<div class="toolbar">
+ <input id="search" placeholder="Search match or league...">
+ <select id="country"><option value="">All countries</option></select>
+ <select id="status">
+  <option value="">All matches</option>
+  <option value="PREMATCH">Prematch</option>
+  <option value="LIVE">Live</option>
+ </select>
+ <button id="refresh">↻ REFRESH</button>
 </div>
-
-<p class="updated" id="updateText">Loading odds history...</p>
-
-<div class="match-list" id="matches">
-  <div class="empty">Loading NEXUS data...</div>
-</div>
-
-<div class="footer">
-  <span>NEXUS ODDS · MARKET MOVEMENT TERMINAL</span>
-  <span>ODDS HISTORY · AUTOMATIC REFRESH EVERY 60 SECONDS</span>
-</div>
-
+<p id="updateText">Loading market data...</p>
+<div class="matches" id="matches"><div class="empty">Loading NEXUS...</div></div>
+<div class="footer"><span>NEXUS ODDS · TRADING DASHBOARD</span><span>DATA REFRESH: 60 SECONDS</span></div>
 </div>
 
 <script>
-const DATA_URL = "./data/odds_history.json";
+const DATA_URL="./data/odds_history.json";
+let snapshots=[],groups=[];
 
-let snapshots = [];
-let grouped = [];
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(Number(n))?Number(n).toFixed(2):"—";
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString();};
 
-const $ = id => document.getElementById(id);
-
-function fmt(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number.toFixed(2) : "—";
+function getGroups(data){
+ const map=new Map();
+ data.forEach(s=>{
+  const id=String(s.event_id||((s.home||s.home_team||"")+"-"+(s.away||s.away_team||"")));
+  if(!map.has(id))map.set(id,[]);
+  map.get(id).push(s);
+ });
+ return [...map.values()].map(items=>{
+  items.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+  return {items,latest:items[items.length-1]};
+ }).sort((a,b)=>new Date(b.latest.timestamp)-new Date(a.latest.timestamp));
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function matchingPrice(a,b){
+ return a.book_key===b.book_key &&
+  a.market===b.market &&
+  a.selection===b.selection &&
+  String(a.point)===String(b.point) &&
+  String(a.description||"")===String(b.description||"");
 }
 
-function dateText(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
-}
-
-function getLatestGroups(data) {
-  const map = new Map();
-
-  data.forEach(snapshot => {
-    const id = String(snapshot.event_id || (
-      (snapshot.home || snapshot.home_team || "") + "-" +
-      (snapshot.away || snapshot.away_team || "")
-    ));
-
-    if (!map.has(id)) map.set(id, []);
-    map.get(id).push(snapshot);
+function getHistory(items,price){
+ const result=[];
+ items.forEach(s=>{
+  (s.prices||[]).forEach(p=>{
+   if(matchingPrice(p,price))result.push({time:s.timestamp,price:Number(p.price)});
   });
-
-  return [...map.values()].map(items => {
-    items.sort((a,b) =>
-      new Date(a.timestamp) - new Date(b.timestamp)
-    );
-
-    return {
-      latest: items[items.length - 1],
-      items
-    };
-  }).sort((a,b) =>
-    new Date(b.latest.timestamp) - new Date(a.latest.timestamp)
-  );
+ });
+ return result.sort((a,b)=>new Date(a.time)-new Date(b.time));
 }
 
-function getPreviousPrice(items, price) {
-  const matching = [];
-
-  items.slice(0,-1).forEach(snapshot => {
-    (snapshot.prices || []).forEach(item => {
-      if (
-        item.book_key === price.book_key &&
-        item.market === price.market &&
-        item.selection === price.selection &&
-        String(item.point) === String(price.point) &&
-        String(item.description || "") === String(price.description || "")
-      ) {
-        matching.push({
-          timestamp: snapshot.timestamp,
-          price: Number(item.price)
-        });
-      }
-    });
-  });
-
-  matching.sort((a,b) =>
-    new Date(a.timestamp) - new Date(b.timestamp)
-  );
-
-  return matching.length ? matching[matching.length - 1].price : null;
+function getPrevious(items,price){
+ const points=getHistory(items,price);
+ return points.length>1?points[points.length-2].price:null;
 }
 
-function getPriceHistory(items, price) {
-  const result = [];
-
-  items.forEach(snapshot => {
-    (snapshot.prices || []).forEach(item => {
-      if (
-        item.book_key === price.book_key &&
-        item.market === price.market &&
-        item.selection === price.selection &&
-        String(item.point) === String(price.point) &&
-        String(item.description || "") === String(price.description || "")
-      ) {
-        result.push({
-          time: snapshot.timestamp,
-          price: Number(item.price)
-        });
-      }
-    });
-  });
-
-  return result.sort((a,b) => new Date(a.time) - new Date(b.time));
+function quickOdds(prices,home,away){
+ const find=name=>prices.find(p=>p.market==="h2h"&&p.selection===name);
+ return [
+  ["HOME",find(home)?.price],
+  ["DRAW",find("Draw")?.price],
+  ["AWAY",find(away)?.price]
+ ];
 }
 
-function buildCountryOptions() {
-  const select = $("country");
-  const current = select.value;
-
-  const countries = [...new Set(
-    grouped.map(group => group.latest.country_name || group.latest.country)
-      .filter(Boolean)
-  )].sort();
-
-  select.innerHTML = '<option value="">All countries</option>';
-
-  countries.forEach(country => {
-    const option = document.createElement("option");
-    option.value = country;
-    option.textContent = country;
-    select.appendChild(option);
-  });
-
-  if (countries.includes(current)) select.value = current;
+function buildCountries(){
+ const select=$("country"),old=select.value;
+ const values=[...new Set(groups.map(g=>g.latest.country_name||g.latest.country).filter(Boolean))].sort();
+ select.innerHTML='<option value="">All countries</option>';
+ values.forEach(v=>select.add(new Option(v,v)));
+ if(values.includes(old))select.value=old;
 }
 
-function getQuickOdds(prices, home, away) {
-  const h2h = prices.filter(item => item.market === "h2h");
+function drawChart(canvas,points,tooltip,priceLabel){
+ const ctx=canvas.getContext("2d");
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ const w=Math.max(300,rect.width),h=260;
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
 
-  const find = name => h2h.find(item => item.selection === name);
+ const left=55,right=18,top=18,bottom=35;
+ const cw=w-left-right,ch=h-top-bottom;
 
-  const homePrice = find(home);
-  const drawPrice = find("Draw");
-  const awayPrice = find(away);
+ ctx.font="10px Arial";
+ ctx.strokeStyle="#203047";ctx.fillStyle="#8294aa";ctx.lineWidth=1;
 
-  return [
-    {label:"HOME", value:homePrice?.price},
-    {label:"DRAW", value:drawPrice?.price},
-    {label:"AWAY", value:awayPrice?.price}
-  ];
-}
+ if(!points.length){
+  ctx.fillText("No historical prices for this selection yet",left,110);
+  return;
+ }
 
-function drawChart(canvas, points) {
-  const ctx = canvas.getContext("2d");
-  const width = canvas.width;
-  const height = canvas.height;
+ const vals=points.map(p=>p.price);
+ let min=Math.min(...vals),max=Math.max(...vals);
+ if(min===max){min-=0.1;max+=0.1;}
+ const pad=(max-min)*0.12;min=Math.max(1,min-pad);max=max+pad;
 
-  ctx.clearRect(0,0,width,height);
-  ctx.strokeStyle = "#203047";
-  ctx.lineWidth = 1;
+ const x=i=>left+(points.length===1?cw/2:i/(points.length-1)*cw);
+ const y=v=>top+ch-(v-min)/(max-min)*ch;
 
-  for (let i=0; i<4; i++) {
-    const y = 20 + i*43;
-    ctx.beginPath();
-    ctx.moveTo(45,y);
-    ctx.lineTo(width-15,y);
-    ctx.stroke();
-  }
+ for(let i=0;i<=4;i++){
+  const yy=top+i*ch/4;
+  const val=max-i*(max-min)/4;
+  ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right,yy);ctx.stroke();
+  ctx.fillText(val.toFixed(2),5,yy+3);
+ }
 
-  if (!points.length) {
-    ctx.fillStyle = "#8294aa";
-    ctx.font = "14px Arial";
-    ctx.fillText("No historical odds available yet",45,90);
-    return;
-  }
-
-  const values = points.map(point => point.price);
-  let min = Math.min(...values);
-  let max = Math.max(...values);
-
-  if (min === max) {
-    min -= 0.1;
-    max += 0.1;
-  }
-
-  const x = index =>
-    45 + (index / Math.max(1,points.length-1)) * (width-65);
-
-  const y = value =>
-    145 - ((value-min)/(max-min))*110;
-
+ if(points.length===1){
+  ctx.fillStyle="#35d5f5";
+  ctx.beginPath();ctx.arc(x(0),y(points[0].price),5,0,Math.PI*2);ctx.fill();
+ }else{
   ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(x(i),y(p.price)):ctx.moveTo(x(i),y(p.price)));
+  ctx.strokeStyle="#35d5f5";ctx.lineWidth=2.5;ctx.stroke();
 
-  points.forEach((point,index) => {
-    if (index === 0) ctx.moveTo(x(index),y(point.price));
-    else ctx.lineTo(x(index),y(point.price));
+  const gradient=ctx.createLinearGradient(0,top,0,h-bottom);
+  gradient.addColorStop(0,"#35d5f533");gradient.addColorStop(1,"#35d5f500");
+  ctx.lineTo(x(points.length-1),h-bottom);
+  ctx.lineTo(x(0),h-bottom);ctx.closePath();
+  ctx.fillStyle=gradient;ctx.fill();
+
+  points.forEach((p,i)=>{
+   ctx.beginPath();ctx.arc(x(i),y(p.price),3,0,Math.PI*2);
+   ctx.fillStyle="#35d5f5";ctx.fill();
   });
+ }
 
-  ctx.strokeStyle = "#35d5f5";
-  ctx.lineWidth = 3;
-  ctx.stroke();
+ ctx.fillStyle="#8294aa";
+ const first=new Date(points[0].time),last=new Date(points[points.length-1].time);
+ ctx.fillText(first.toLocaleString(),left,h-9);
+ const lastLabel=last.toLocaleString();
+ ctx.fillText(lastLabel,Math.max(left,w-ctx.measureText(lastLabel).width-right),h-9);
 
-  points.forEach((point,index) => {
-    ctx.beginPath();
-    ctx.arc(x(index),y(point.price),4,0,Math.PI*2);
-    ctx.fillStyle = "#35d5f5";
-    ctx.fill();
-  });
+ function pointer(event){
+  const bounds=canvas.getBoundingClientRect();
+  const mx=event.clientX-bounds.left;
+  const ratio=Math.max(0,Math.min(1,(mx-left)/cw));
+  const index=points.length===1?0:Math.round(ratio*(points.length-1));
+  const p=points[index];
+  const px=x(index),py=y(p.price);
 
-  ctx.fillStyle = "#a9bbd0";
-  ctx.font = "12px Arial";
-  ctx.fillText("LOW " + fmt(min),45,170);
-  ctx.fillText("HIGH " + fmt(max),width-100,170);
+  drawBaseMarker(px,py);
+  tooltip.style.display="block";
+  tooltip.innerHTML=
+   "<b>"+safe(priceLabel)+"</b><br>"+
+   "Time: "+safe(date(p.time))+"<br>"+
+   "Odds: <b>"+fmt(p.price)+"</b>";
+
+  const box=canvas.parentElement.getBoundingClientRect();
+  let tx=event.clientX-box.left+12;
+  let ty=event.clientY-box.top-10;
+  tooltip.style.left=Math.min(tx,box.width-205)+"px";
+  tooltip.style.top=Math.max(4,ty)+"px";
+ }
+ function drawBaseMarker(px,py){
+  ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5;ctx.stroke();
+ }
+ canvas.onmousemove=pointer;
+ canvas.onmouseleave=()=>{tooltip.style.display="none";drawChart(canvas,points,tooltip,priceLabel);};
+}
+function marketLabel(v){
+ return ({h2h:"H2H",totals:"TOTALS",spreads:"SPREADS"})[v]||v;
 }
 
-function render() {
-  const query = $("search").value.trim().toLowerCase();
-  const country = $("country").value;
-  const status = $("status").value;
+function render(){
+ const q=$("search").value.toLowerCase().trim();
+ const country=$("country").value,status=$("status").value;
+ const list=$("matches");list.innerHTML="";
 
-  const filtered = grouped.filter(group => {
-    const match = group.latest;
-    const home = match.home || match.home_team || "";
-    const away = match.away || match.away_team || "";
-    const countryName = match.country_name || match.country || "";
+ const filtered=groups.filter(g=>{
+  const m=g.latest;
+  const home=m.home||m.home_team||"";
+  const away=m.away||m.away_team||"";
+  const cn=m.country_name||m.country||"";
+  return (!q||[home,away,m.competition,cn].join(" ").toLowerCase().includes(q))
+   &&(!country||cn===country)&&(!status||m.status===status);
+ });
 
-    const searchText = [
-      home, away, match.competition, countryName
-    ].join(" ").toLowerCase();
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">No matches found for these filters.</div>';
+  return;
+ }
 
-    return (
-      (!query || searchText.includes(query)) &&
-      (!country || countryName === country) &&
-      (!status || match.status === status)
-    );
-  });
+ filtered.forEach((group,index)=>{
+  const m=group.latest,items=group.items,prices=m.prices||[];
+  const home=m.home||m.home_team||"Not available";
+  const away=m.away||m.away_team||"Not available";
+  const books=new Set(prices.map(p=>p.book_key)).size;
+  const odds=quickOdds(prices,home,away);
+  const card=document.createElement("article");
+  card.className="match";
 
-  const container = $("matches");
-  container.innerHTML = "";
+  const biggestDrop=prices.map(p=>{
+   const prev=getPrevious(items,p);
+   return prev&&prev>p.price?((prev-p.price)/prev*100):0;
+  }).reduce((a,b)=>Math.max(a,b),0);
 
-  if (!filtered.length) {
-    container.innerHTML =
-      '<div class="empty"><strong>No matches found</strong>' +
-      'No saved odds match the selected filters.</div>';
-    return;
+  card.innerHTML=`
+   <div class="match-top">
+    <div>
+     <div class="league">${safe(m.country_name||m.country||"—")} · ${safe(m.competition||"Competition")}</div>
+     <div class="teams">${safe(home)} <span style="color:#6e8299">vs</span> ${safe(away)}</div>
+     <div class="match-time">${safe(date(m.commence_time))} · ${books} bookmakers</div>
+    </div>
+    <div class="odds">
+     ${odds.map(o=>`<div class="odd"><label>${o[0]}</label><strong>${o[1]?fmt(o[1]):"—"}</strong></div>`).join("")}
+    </div>
+    <div class="match-meta">
+     <span class="status ${m.status==="LIVE"?"live":""}">${safe(m.status||"PREMATCH")}</span>
+     ${biggestDrop>0?`<div class="movement down">↓ ${biggestDrop.toFixed(1)}% max drop</div>`:""}
+     <div class="open">＋ OPEN DASHBOARD</div>
+    </div>
+   </div>
+   <div class="details">
+    <div class="chart-toolbar">
+     <span class="chart-title">ODDS MOVEMENT CHART</span>
+     <select class="market"><option value="h2h">H2H</option><option value="totals">TOTALS</option><option value="spreads">SPREADS</option></select>
+     <select class="selection"></select>
+     <select class="book"></select>
+    </div>
+    <div class="chart-box">
+     <div class="tooltip"></div>
+     <canvas></canvas>
+     <div class="chart-note">Move your cursor over the chart to see the exact timestamp and odds.</div>
+    </div>
+    <div class="price-table">
+     <table><thead><tr><th>BOOKMAKER</th><th>MARKET</th><th>SELECTION / LINE</th><th>PREVIOUS</th><th>CURRENT</th><th>CHANGE</th></tr></thead><tbody></tbody></table>
+    </div>
+   </div>`;
+
+  const market=card.querySelector(".market");
+  const selection=card.querySelector(".selection");
+  const book=card.querySelector(".book");
+  const canvas=card.querySelector("canvas");
+  const tooltip=card.querySelector(".tooltip");
+
+  function available(marketKey){
+   return prices.filter(p=>p.market===marketKey);
   }
+  function updateSelections(){
+   const selectedMarket=market.value;
+   const opts=[...new Map(available(selectedMarket).map(p=>[
+    p.selection+"|"+p.point+"|"+(p.description||""),
+    {value:p.selection+"|"+p.point+"|"+(p.description||""),label:p.selection+(p.point!==null&&p.point!==undefined?" "+p.point:"")+(p.description?" · "+p.description:"")}
+   ])).values()];
+   selection.innerHTML="";
+   opts.forEach(o=>selection.add(new Option(o.label,o.value)));
+   updateBooks();
+  }
+  function updateBooks(){
+   const parts=(selection.value||"").split("|");
+   const matching=available(market.value).filter(p=>
+    p.selection===parts[0]&&String(p.point)===String(parts[1])&&String(p.description||"")===String(parts[2]||"")
+   );
+   const opts=[...new Map(matching.map(p=>[p.book_key,{value:p.book_key,label:p.book}])).values()];
+   book.innerHTML="";
+   opts.forEach(o=>book.add(new Option(o.label,o.value)));
+   updateChart();
+  }
+  function selectedPrice(){
+   const parts=(selection.value||"").split("|");
+   return available(market.value).find(p=>
+    p.selection===parts[0]&&String(p.point)===String(parts[1])&&
+    String(p.description||"")===String(parts[2]||"")&&p.book_key===book.value
+   );
+  }
+  function updateChart(){
+   const p=selectedPrice();
+   const points=p?getHistory(items,p):[];
+   const label=p?`${p.book} · ${marketLabel(p.market)} · ${p.selection} ${p.point??""}`:"No selection";
+   drawChart(canvas,points,tooltip,label);
+   updateTable();
+  }
+  function updateTable(){
+   const body=card.querySelector("tbody");
+   body.innerHTML="";
+   const parts=(selection.value||"").split("|");
+   const rows=available(market.value).filter(p=>
+    p.selection===parts[0]&&String(p.point)===String(parts[1])&&
+    String(p.description||"")===String(parts[2]||"")
+   );
+   rows.sort((a,b)=>a.price-b.price);
+   rows.forEach(p=>{
+    const previous=getPrevious(items,p);
+    const pct=previous?((p.price-previous)/previous)*100:null;
+    const cls=pct===null?"":pct<0?"down":"up";
+    const line=p.point!==null&&p.point!==undefined?" "+p.point:"";
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${safe(p.book)}</td><td>${safe(marketLabel(p.market))}</td><td>${safe(p.selection+line)}</td><td>${previous?fmt(previous):"—"}</td><td class="price">${fmt(p.price)}</td><td class="${cls}">${pct===null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%"}</td>`;
+    body.appendChild(tr);
+   });
+   if(!rows.length)body.innerHTML='<tr><td colspan="6">No odds available.</td></tr>';
+  }
+  market.addEventListener("change",updateSelections);
+  selection.addEventListener("change",updateBooks);
+  book.addEventListener("change",updateChart);
 
-  filtered.forEach(group => {
-    const match = group.latest;
-    const prices = match.prices || [];
-
-    const home = match.home || match.home_team || "Not available";
-    const away = match.away || match.away_team || "Not available";
-    const countryName = match.country_name || match.country || "—";
-
-    const books = new Set(prices.map(price => price.book_key)).size;
-    const odds = getQuickOdds(prices,home,away);
-    const isLive = match.status === "LIVE";
-
-    const card = document.createElement("article");
-    card.className = "match";
-
-    card.innerHTML = `
-      <div class="match-top">
-        <div>
-          <div class="league">
-            ${escapeHTML(countryName)} · ${escapeHTML(match.competition || "Competition unavailable")}
-          </div>
-          <div class="teams">
-            ${escapeHTML(home)}
-            <span style="color:#6f849d">vs</span>
-            ${escapeHTML(away)}
-          </div>
-          <div class="match-time">${dateText(match.commence_time)}</div>
-        </div>
-
-        <div class="quick-odds">
-          ${odds.map(item => `
-            <div class="odd">
-              <label>${item.label}</label>
-              <strong>${item.value ? fmt(item.value) : "—"}</strong>
-            </div>
-          `).join("")}
-        </div>
-
-        <div class="open-label">
-          ${isLive
-            ? '<span class="status live">LIVE</span>'
-            : '<span class="status">PREMATCH</span>'}
-          <br><br>＋ OPEN
-        </div>
-      </div>
-
-      <div class="details">
-        <div class="detail-heading">
-          <h3>BOOKMAKER ODDS COMPARISON</h3>
-          <span>${prices.length} prices · ${books} bookmakers</span>
-        </div>
-
-        <div class="detail-filters">
-          <select class="marketFilter">
-            <option value="">All markets</option>
-          </select>
-          <select class="bookFilter">
-            <option value="">All bookmakers</option>
-          </select>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>BOOKMAKER</th>
-                <th>MARKET</th>
-                <th>SELECTION / LINE</th>
-                <th>PREVIOUS</th>
-                <th>NOW</th>
-                <th>CHANGE</th>
-              </tr>
-            </thead>
-            <tbody class="priceRows"></tbody>
-          </table>
-        </div>
-
-        <div class="chart-area">
-          <div class="chart-head">
-            <strong>ODDS HISTORY</strong>
-            <span class="chartLabel">Select an odds row to view its history</span>
-          </div>
-          <canvas class="historyChart" width="1000" height="180"></canvas>
-        </div>
-      </div>
-    `;
-
-    const marketSelect = card.querySelector(".marketFilter");
-    const bookSelect = card.querySelector(".bookFilter");
-
-    const markets = [...new Set(prices.map(item => item.market))].sort();
-    const bookmakers = [...new Set(prices.map(item => item.book))].sort();
-
-    markets.forEach(value => marketSelect.add(new Option(value,value)));
-    bookmakers.forEach(value => bookSelect.add(new Option(value,value)));
-
-    function renderRows() {
-      const body = card.querySelector(".priceRows");
-      body.innerHTML = "";
-
-      const filteredPrices = prices.filter(item =>
-        (!marketSelect.value || item.market === marketSelect.value) &&
-        (!bookSelect.value || item.book === bookSelect.value)
-      );
-
-      filteredPrices.forEach(price => {
-        const previous = getPreviousPrice(group.items,price);
-
-        let change = "—";
-        let changeClass = "no-change";
-
-        if (previous !== null && previous > 0) {
-          const pct = ((price.price-previous)/previous)*100;
-          change = (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
-          changeClass = pct < 0
-            ? "change-down"
-            : pct > 0 ? "change-up" : "no-change";
-        }
-
-        const line = price.point !== null && price.point !== undefined
-          ? " " + price.point
-          : "";
-
-        const tr = document.createElement("tr");
-
-        tr.innerHTML = `
-          <td>${escapeHTML(price.book || "—")}</td>
-          <td>${escapeHTML(price.market || "—")}</td>
-          <td>${escapeHTML(price.selection || "—")}${escapeHTML(line)}</td>
-          <td>${previous !== null ? fmt(previous) : "—"}</td>
-          <td class="price">${fmt(price.price)}</td>
-          <td class="${changeClass}">${change}</td>
-        `;
-
-        tr.addEventListener("click",() => {
-          const points = getPriceHistory(group.items,price);
-          card.querySelector(".chartLabel").textContent =
-            `${price.book} · ${price.market} · ${price.selection}`;
-
-          drawChart(card.querySelector("canvas"),points);
-        });
-
-        body.appendChild(tr);
-      });
-
-      if (!filteredPrices.length) {
-        body.innerHTML =
-          '<tr><td colspan="6" style="text-align:center;color:#8294aa">' +
-          'No prices for this filter</td></tr>';
-      }
-    }
-
-    marketSelect.addEventListener("change",renderRows);
-    bookSelect.addEventListener("change",renderRows);
-    renderRows();
-
-    card.querySelector(".match-top").addEventListener("click",() => {
-      card.classList.toggle("expanded");
-      card.querySelector(".open-label").innerHTML =
-        card.classList.contains("expanded") ? "− CLOSE" : "＋ OPEN";
-    });
-
-    container.appendChild(card);
+  card.querySelector(".match-top").addEventListener("click",()=>{
+   card.classList.toggle("expanded");
+   card.querySelector(".open").textContent=card.classList.contains("expanded")?"− CLOSE DASHBOARD":"＋ OPEN DASHBOARD";
+   if(card.classList.contains("expanded"))setTimeout(updateChart,50);
   });
+
+  updateSelections();
+  list.appendChild(card);
+ });
 }
 
-async function loadData() {
-  $("refresh").textContent = "↻ LOADING...";
+async function loadData(){
+ $("refresh").textContent="LOADING...";
+ try{
+  const response=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  snapshots=Array.isArray(data)?data:(data.snapshots||[]);
+  groups=getGroups(snapshots);
 
-  try {
-    const response = await fetch(
-      DATA_URL + "?t=" + Date.now(),
-      {cache:"no-store"}
-    );
+  const books=new Set();
+  snapshots.forEach(s=>(s.prices||[]).forEach(p=>{if(p.book_key)books.add(p.book_key)}));
+  $("matchCount").textContent=groups.length;
+  $("snapshotCount").textContent=snapshots.length;
+  $("bookCount").textContent=books.size;
 
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    snapshots = Array.isArray(data)
-      ? data
-      : Array.isArray(data.snapshots) ? data.snapshots : [];
-
-    grouped = getLatestGroups(snapshots);
-
-    const books = new Set();
-
-    snapshots.forEach(snapshot => {
-      (snapshot.prices || []).forEach(price => {
-        if (price.book_key) books.add(price.book_key);
-      });
-    });
-
-    $("matchCount").textContent = grouped.length;
-    $("snapshotCount").textContent = snapshots.length;
-    $("bookCount").textContent = books.size;
-
-    const latest = snapshots.reduce((best,item) => {
-      if (!best) return item;
-      return new Date(item.timestamp) > new Date(best.timestamp)
-        ? item : best;
-    },null);
-
-    $("lastUpdate").textContent =
-      latest ? dateText(latest.timestamp) : "—";
-
-    $("updateText").textContent =
-      "Last data refresh: " + new Date().toLocaleString();
-
-    buildCountryOptions();
-    render();
-
-  } catch (error) {
-    $("matches").innerHTML =
-      '<div class="empty"><strong>Could not load odds history</strong>' +
-      'Check that data/odds_history.json exists and GitHub Pages is enabled.' +
-      '<br>' + escapeHTML(error.message) + '</div>';
-
-    $("updateText").textContent = "Data connection unavailable";
-
-  } finally {
-    $("refresh").textContent = "↻ REFRESH DATA";
-  }
+  const latest=snapshots.reduce((a,b)=>!a||new Date(b.timestamp)>new Date(a.timestamp)?b:a,null);
+  $("lastUpdate").textContent=latest?new Date(latest.timestamp).toLocaleTimeString():"—";
+  $("updateText").textContent="Updated: "+new Date().toLocaleString();
+  buildCountries();
+  render();
+ }catch(error){
+  $("matches").innerHTML='<div class="empty"><b>DATA CONNECTION ERROR</b><br>'+safe(error.message)+'<br>Check data/odds_history.json and GitHub Pages.</div>';
+  $("updateText").textContent="Could not load market data.";
+ }finally{$("refresh").textContent="↻ REFRESH";}
 }
 
 $("refresh").addEventListener("click",loadData);
 $("search").addEventListener("input",render);
 $("country").addEventListener("change",render);
 $("status").addEventListener("change",render);
-
 loadData();
 setInterval(loadData,60000);
 </script>
