@@ -25,7 +25,7 @@ BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 REGIONS = "eu"
-MARKETS = "h2h,h2h_h1"
+MARKETS = "h2h"
 
 MIN_DROP_PERCENT = 10.0
 MIN_MOVING_BOOKMAKERS = 3
