@@ -3,359 +3,808 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS ODDS | Edge Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS ODDS | Market Terminal</title>
 <style>
 :root{
-  --bg:#0b0b0c;--panel:#101112;--panel2:#151719;--line:#252729;
-  --text:#e8e9eb;--muted:#85898e;--green:#00d084;--cyan:#16c9dc;
-  --blue:#2588ff;--red:#ff5968;
+  --bg:#090b0e;
+  --panel:#101419;
+  --panel2:#151b22;
+  --line:#252e38;
+  --text:#edf2f7;
+  --muted:#8793a1;
+  --cyan:#19c9dc;
+  --green:#00d18a;
+  --red:#ff6675;
+  --blue:#398cff;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;font-size:13px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;font-size:13px
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.topbar{
-  height:50px;border-bottom:1px solid var(--line);display:flex;align-items:center;
-  gap:20px;padding:0 12px;white-space:nowrap;overflow-x:auto;background:#0d0e0f;
-  position:sticky;top:0;z-index:5
+.top{
+  min-height:62px;padding:12px 20px;display:flex;align-items:center;
+  gap:14px;background:#0d1116;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:10
 }
-.control{
-  display:flex;align-items:center;gap:8px;color:#aeb2b7;background:transparent;
-  border:1px solid transparent;padding:8px 10px;border-radius:8px;font-size:12px
+.brand{display:flex;align-items:center;gap:11px;min-width:190px}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  color:#071116;background:var(--cyan);font-weight:900;font-size:17px
 }
-.control:hover{background:#17191b;border-color:#303438}
-.control select,.control input{background:transparent;color:#ddd;border:0;outline:0;width:auto;padding:0}
-.control select option{background:#17191b}
-.book-control{border:1px solid #087f8d;background:#092328;color:#58e1ed;border-radius:10px}
-.book-control select{color:#58e1ed;font-weight:700}
-.search{min-width:190px;flex:1}
-.search input{width:100%;min-width:140px}
-.right-controls{margin-left:auto;display:flex;align-items:center;gap:8px}
-.pill{border:1px solid #25292c;border-radius:20px;padding:7px 12px;color:#aeb2b7;background:#111314;font-size:11px}
-.pill.active{color:var(--cyan);border-color:#087b89;background:#082126}
-.refresh{width:34px;height:34px;border:1px solid #087b89;border-radius:9px;background:#08252b;color:var(--cyan);font-size:18px}
-.wrap{width:100%;overflow:hidden}
-.table-scroll{width:100%;overflow:auto;max-height:calc(100vh - 50px)}
-table{border-collapse:collapse;min-width:1250px;width:100%;table-layout:fixed}
-thead{position:sticky;top:0;z-index:3;background:#101112}
+.brand-name{font-weight:850;letter-spacing:1.5px;font-size:15px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.2px;margin-top:3px}
+.top-status{display:flex;align-items:center;gap:7px;color:#8e9ba8;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{
+  border:1px solid var(--line);background:#141a20;color:#b9c3cd;
+  border-radius:8px;padding:9px 12px;font-size:11px
+}
+.btn:hover{border-color:#3b5965;color:#fff}
+.btn.primary{background:#09272d;border-color:#087b89;color:#5ee7ef}
+.btn:disabled{opacity:.35;cursor:default}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));
+  gap:12px;padding:16px 20px
+}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:13px 15px;min-height:77px
+}
+.stat-label{color:var(--muted);font-size:9px;letter-spacing:1.1px;font-weight:700}
+.stat-value{font-size:23px;font-weight:800;margin-top:7px;letter-spacing:.3px}
+.stat-note{color:#75818d;font-size:10px;margin-top:2px}
+.filters{
+  margin:0 20px 14px;padding:12px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap
+}
+.field{
+  display:flex;align-items:center;gap:7px;color:var(--muted);
+  font-size:10px
+}
+.field select,.field input{
+  background:#0b1015;color:#e3eaf0;border:1px solid #2a3540;
+  border-radius:7px;padding:8px 9px;outline:none;min-width:110px
+}
+.field input{min-width:190px}
+.field select:focus,.field input:focus{border-color:#168c9b}
+.search{flex:1}
+.search input{width:100%}
+.table-wrap{
+  margin:0 20px 60px;border:1px solid var(--line);border-radius:10px;
+  overflow:auto;background:var(--panel)
+}
+.table-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 15px;border-bottom:1px solid var(--line);gap:10px
+}
+.table-title{font-size:11px;font-weight:800;letter-spacing:1px}
+.table-sub{color:var(--muted);font-size:10px;margin-top:4px}
+.table-scroll{overflow:auto;max-height:calc(100vh - 330px)}
+table{border-collapse:collapse;width:100%;min-width:1100px;table-layout:auto}
+thead{position:sticky;top:0;z-index:3}
 th{
-  height:68px;border-bottom:2px solid #087b89;color:#aeb2b7;font-size:10px;
-  font-weight:600;letter-spacing:.7px;text-align:center;padding:8px 5px;
-  white-space:nowrap;background:#101112
+  background:#151c23;color:#8f9ba7;font-size:9px;font-weight:750;
+  letter-spacing:.8px;padding:12px 9px;text-align:center;
+  border-bottom:1px solid #33404b;white-space:nowrap
 }
-th:first-child,td:first-child{width:185px}
-th:nth-child(2),td:nth-child(2){width:130px}
-th:nth-child(3),td:nth-child(3){width:65px}
-th:nth-child(4),td:nth-child(4){width:95px}
-th:nth-child(5),td:nth-child(5){width:85px}
-th:nth-child(6),td:nth-child(6){width:75px}
-th.book-head,td.book-cell{width:76px;min-width:76px}
-th:nth-child(6),td:nth-child(6){border-right:1px solid #3b3e40}
-.book-logo{
-  width:27px;height:27px;margin:0 auto 4px;border-radius:6px;display:grid;
-  place-items:center;background:#171a1c;border:1px solid #303438;color:#f3f4f5;
-  font-weight:800;font-size:11px
+td{
+  border-bottom:1px solid #222b34;padding:11px 9px;text-align:center;
+  white-space:nowrap;font-size:11px;color:#c5cdd5
 }
-.book-name{font-size:9px;color:#9da2a7;max-width:70px;overflow:hidden;text-overflow:ellipsis;margin:auto}
-th small{display:block;color:#777e84;font-size:9px;font-weight:400;margin-top:3px}
-tbody tr{height:68px;border-bottom:1px solid #292b2d}
-tbody tr:hover{background:#151718}
-td{padding:9px 7px;text-align:center;color:#c5c8cb;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game{text-align:center;white-space:normal;line-height:1.35;font-weight:650;color:#e5e6e8}
-.game small{display:block;color:#777e84;font-size:9px;font-weight:400;margin-top:4px}
-.bet{font-weight:650;color:#dedfe1;white-space:normal}
-.line{color:#b4b8bc}
-.market{color:#a7abb0}
-.target-odd{font-weight:750;color:#f0f1f2;font-size:13px}
-.target-odd small{display:block;color:#777e84;font-size:9px;font-weight:400;margin-top:3px}
+tbody tr:hover{background:#151d24}
+.game-cell{text-align:left;min-width:205px}
+.teams{font-weight:750;color:#edf2f7;font-size:12px}
+.meta{color:#7f8c99;font-size:9px;margin-top:5px}
+.market-cell{color:#aab7c3;font-size:10px}
+.selection-cell{font-weight:750;color:#e4edf4;text-align:left}
+.line-cell{color:#9eabb8}
+.best-odd{font-size:14px;font-weight:850;color:#f2f6fa}
+.best-book{font-size:9px;color:#7e8b97;margin-top:3px}
 .ev{
-  display:inline-block;min-width:53px;padding:6px 7px;border-radius:4px;
-  background:#073b2b;border:1px solid #087c50;color:#6af0b4;font-weight:750
+  display:inline-block;min-width:58px;padding:6px 8px;border-radius:5px;
+  font-weight:850;font-size:11px;background:#073b2c;
+  color:#6cf0b7;border:1px solid #0a7650
 }
-.ev.negative{background:#35191c;border-color:#763038;color:#ff8790}
-.hit{color:#c4c8cb;font-variant-numeric:tabular-nums}
-.book-cell{font-variant-numeric:tabular-nums;color:#aeb2b7}
-.book-cell.best{background:#063326;color:#65edb1;box-shadow:inset 0 0 0 1px #087c50}
-.book-cell .volume{display:block;color:#70767b;font-size:9px;margin-top:3px}
-.book-cell.best .volume{color:#4cae89}
-.empty{padding:65px 20px;text-align:center;color:#888}
-.empty strong{display:block;color:#eee;margin-bottom:8px}
-.status{display:inline-block;font-size:9px;padding:3px 6px;border-radius:4px;background:#172b30;color:#6de0e8;margin-top:4px}
-.status.live{background:#35191c;color:#ff7581}
-.bottom{
-  position:fixed;bottom:0;left:0;right:0;height:43px;background:#0c0d0e;
-  border-top:1px solid #292b2d;display:flex;align-items:center;justify-content:center;
-  gap:15px;z-index:6
+.ev.negative{background:#381b20;color:#ff8792;border-color:#78353e}
+.ev.na{background:#20252a;color:#8e99a3;border-color:#343b42}
+.prob{font-variant-numeric:tabular-nums;color:#c3d0db}
+.book-col{font-variant-numeric:tabular-nums;min-width:74px}
+.book-col.best-price{background:#082c22;color:#69e9b0;font-weight:800}
+.empty{
+  padding:55px 20px;text-align:center;color:#8a96a2;white-space:normal
 }
-.bottom button{background:#151719;border:1px solid #303438;color:#ddd;border-radius:6px;padding:6px 12px;font-size:11px}
-.bottom button:disabled{opacity:.35;cursor:default}
-#pageInfo{font-size:11px;color:#8a8e92}
-.notice{position:fixed;left:12px;bottom:12px;color:#777;font-size:10px;z-index:2}
-@media(max-width:700px){
-  .topbar{gap:7px}.right-controls{margin-left:0}
-  th:first-child,td:first-child{width:155px}
-  .bottom{justify-content:flex-end;padding-right:15px}
+.empty strong{display:block;color:#e7edf3;margin-bottom:8px}
+.status{
+  display:inline-block;margin-left:6px;padding:3px 6px;border-radius:4px;
+  font-size:8px;font-weight:800;letter-spacing:.5px
+}
+.status.live{background:#3a1d23;color:#ff8792}
+.status.pre{background:#172a38;color:#78c6ff}
+.footer{
+  position:fixed;bottom:0;left:0;right:0;height:42px;background:#0d1116;
+  border-top:1px solid var(--line);display:flex;align-items:center;
+  justify-content:center;gap:13px;z-index:8
+}
+.footer button{
+  background:#151c23;color:#cbd4dc;border:1px solid #303a45;
+  border-radius:6px;padding:6px 11px;font-size:10px
+}
+.footer button:disabled{opacity:.3}
+#pageInfo{font-size:10px;color:#8996a3}
+.hidden{display:none!important}
+@media(max-width:850px){
+  .top{padding:10px;flex-wrap:wrap}
+  .brand{min-width:160px}
+  .top-actions{margin-left:auto}
+  .stats{grid-template-columns:repeat(2,minmax(120px,1fr));padding:10px}
+  .filters{margin:0 10px 10px}
+  .table-wrap{margin:0 10px 55px}
+  .table-scroll{max-height:calc(100vh - 390px)}
 }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="control book-control">Book:
-    <select id="targetBook"><option value="__BEST__">★ Best available</option></select>
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div>
+      <div class="brand-name">NEXUS ODDS</div>
+      <div class="brand-sub">MARKET MOVEMENT TERMINAL</div>
+    </div>
   </div>
-  <div class="control">League
-    <select id="league"><option value="">All</option></select>
-  </div>
-  <div class="control">Stat
-    <select id="market">
-      <option value="">All markets</option>
-      <option value="h2h">Moneyline</option>
-      <option value="totals">Totals</option>
-      <option value="spreads">Spread</option>
-    </select>
-  </div>
-  <div class="control">Match
-    <select id="matchFilter"><option value="">All matches</option></select>
-  </div>
-  <div class="control">Date
-    <select id="dateFilter">
-      <option value="">All dates</option>
-      <option value="today">Today</option>
-      <option value="tomorrow">Tomorrow</option>
-    </select>
-  </div>
-  <div class="control search">⌕ <input id="search" placeholder="Search teams or leagues..."></div>
-  <div class="right-controls">
-    <button class="pill active" id="learn">◉ Learn</button>
-    <button class="pill" id="filters">▽ Filters</button>
-    <button class="pill active" id="pause">▷ Live</button>
-    <button class="refresh" id="refresh" title="Refresh">↻</button>
-  </div>
-</div>
 
-<div class="wrap">
+  <div class="top-status">
+    <span class="dot"></span>
+    <span id="connection">CONNECTING</span>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn" id="toggleFilters">FILTERS</button>
+    <button class="btn primary" id="refresh">↻ REFRESH</button>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-label">ACTIVE MATCHES</div>
+    <div class="stat-value" id="matchCount">—</div>
+    <div class="stat-note">Unique matches in active window</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">ODDS SNAPSHOTS</div>
+    <div class="stat-value" id="snapshotCount">—</div>
+    <div class="stat-note">Latest recorded updates</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">BOOKMAKERS</div>
+    <div class="stat-value" id="bookCount">—</div>
+    <div class="stat-note">Unique bookmakers in active matches</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">LAST UPDATE</div>
+    <div class="stat-value" id="lastUpdate" style="font-size:17px">—</div>
+    <div class="stat-note" id="updateDate">Waiting for scanner data</div>
+  </div>
+</section>
+
+<section class="filters" id="filters">
+  <label class="field">BOOK
+    <select id="bookFilter">
+      <option value="__BEST__">Best available</option>
+    </select>
+  </label>
+
+  <label class="field">COUNTRY
+    <select id="countryFilter">
+      <option value="">All countries</option>
+    </select>
+  </label>
+
+  <label class="field">MARKET
+    <select id="marketFilter">
+      <option value="">All markets</option>
+      <option value="h2h">Moneyline / 1X2</option>
+      <option value="totals">Over / Under</option>
+      <option value="spreads">Asian Handicap</option>
+    </select>
+  </label>
+
+  <label class="field">STATUS
+    <select id="statusFilter">
+      <option value="">All active</option>
+      <option value="LIVE">Live</option>
+      <option value="PREMATCH">Prematch</option>
+    </select>
+  </label>
+
+  <label class="field search">SEARCH
+    <input id="search" placeholder="Search team or competition...">
+  </label>
+</section>
+
+<section class="table-wrap">
+  <div class="table-head">
+    <div>
+      <div class="table-title">MARKET OPPORTUNITIES</div>
+      <div class="table-sub" id="tableSub">Loading current odds data...</div>
+    </div>
+    <div class="table-sub" id="activeCount">0 markets</div>
+  </div>
+
   <div class="table-scroll">
     <table>
-      <thead><tr id="headRow">
-        <th>GAME ↕</th><th>BET ↕</th><th>LINE ↕</th><th>MARKET ↕</th>
-        <th id="targetHeader">ODDS</th><th>+EV% ↓</th><th>% TO HIT</th>
-      </tr></thead>
-      <tbody id="rows"><tr><td colspan="20" class="empty">Loading NEXUS odds...</td></tr></tbody>
+      <thead>
+        <tr id="headRow">
+          <th>GAME</th>
+          <th>MARKET</th>
+          <th>SELECTION</th>
+          <th>LINE</th>
+          <th>BEST ODDS</th>
+          <th>+EV</th>
+          <th>FAIR PROB.</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="7" class="empty">
+          <strong>Loading NEXUS data</strong>
+          Waiting for odds history...
+        </td></tr>
+      </tbody>
     </table>
   </div>
-</div>
+</section>
 
-<div class="bottom">
-  <button id="prev">← Prev</button>
+<footer class="footer">
+  <button id="prev">← PREVIOUS</button>
   <span id="pageInfo">1 / 1</span>
-  <button id="next">Next →</button>
-</div>
-<div class="notice" id="notice">NEXUS ODDS · Connecting...</div>
+  <button id="next">NEXT →</button>
+</footer>
 
 <script>
-const DATA_URL="./data/odds_history.json";
-const PAGE_SIZE=25;
-let snapshots=[],events=[],allRows=[],visibleRows=[],page=1,paused=false;
-let bookmakerNames=[];
+"use strict";
 
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=v=>Number(v).toFixed(2);
-const marketName=m=>({h2h:"Moneyline",totals:"Total",spreads:"Spread",h2h_lay:"Moneyline Lay"}[m]||m);
-const dateKey=v=>{const d=new Date(v);return isNaN(d)?"":d.toLocaleDateString("en-CA")};
+const DATA_URL = "./data/odds_history.json";
+const PAGE_SIZE = 30;
+const MAX_EVENT_AGE_HOURS = 3;
+const MAX_SNAPSHOT_AGE_HOURS = 12;
 
-function latestEvents(data){
-  const map=new Map();
-  data.forEach(s=>{
-    const id=String(s.event_id||s.home+"-"+s.away);
-    if(!map.has(id))map.set(id,[]);
-    map.get(id).push(s);
-  });
-  return [...map.entries()].map(([id,list])=>{
-    list.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
-    return {id,history:list,latest:list[list.length-1]};
-  });
+let snapshots = [];
+let events = [];
+let bookmakerNames = [];
+let allRows = [];
+let visibleRows = [];
+let page = 1;
+
+const $ = id => document.getElementById(id);
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
-function lineKey(p){
-  if(p.market==="h2h"||p.market==="h2h_lay")return "match";
-  return String(Math.abs(Number(p.point)||0));
+
+function number(value) {
+  const result = Number(value);
+  return Number.isFinite(result) ? result : 0;
 }
-function makeRows(){
-  const output=[];
-  events.forEach(event=>{
-    const m=event.latest,prices=m.prices||[];
-    const groups=new Map();
-    prices.forEach(p=>{
-      if(!p.book||!p.price||Number(p.price)<=1)return;
-      const key=[p.market,lineKey(p)].join("|");
-      if(!groups.has(key))groups.set(key,[]);
-      groups.get(key).push(p);
+
+function formatOdd(value) {
+  return number(value).toFixed(2);
+}
+
+function parseDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function marketLabel(market) {
+  return {
+    h2h: "MONEYLINE",
+    totals: "TOTALS",
+    spreads: "ASIAN HANDICAP"
+  }[market] || String(market || "UNKNOWN").toUpperCase();
+}
+
+function pointValue(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function lineGroupValue(market, point) {
+  if (point === null) return "MATCH";
+  if (market === "spreads") return String(Math.abs(point));
+  return String(point);
+}
+
+function getLatestEvents(data) {
+  const grouped = new Map();
+
+  for (const snapshot of data) {
+    if (!snapshot || !snapshot.event_id) continue;
+
+    const id = String(snapshot.event_id);
+
+    if (!grouped.has(id)) grouped.set(id, []);
+    grouped.get(id).push(snapshot);
+  }
+
+  const now = Date.now();
+  const maxKickoffAge = MAX_EVENT_AGE_HOURS * 60 * 60 * 1000;
+  const maxSnapshotAge = MAX_SNAPSHOT_AGE_HOURS * 60 * 60 * 1000;
+
+  const active = [];
+
+  for (const [id, list] of grouped.entries()) {
+    list.sort((a, b) => {
+      return (parseDate(a.timestamp)?.getTime() || 0) -
+             (parseDate(b.timestamp)?.getTime() || 0);
     });
-    groups.forEach((items,key)=>{
-      const outcomes=[...new Set(items.map(p=>p.selection))];
-      const byOutcome={};
-      outcomes.forEach(outcome=>{
-        const vals=items.filter(p=>p.selection===outcome).map(p=>Number(p.price));
-        byOutcome[outcome]=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
-      });
-      const implied={};
-      outcomes.forEach(o=>{implied[o]=byOutcome[o]>1?1/byOutcome[o]:0});
-      const total=Object.values(implied).reduce((a,b)=>a+b,0);
-      if(!total)return;
-      const probabilities={};
-      outcomes.forEach(o=>probabilities[o]=implied[o]/total);
 
-      const bookOdds={};
-      items.forEach(p=>{
-        const old=bookOdds[p.book];
-        if(!old||Number(p.price)>old)bookOdds[p.book]=Number(p.price);
+    const latest = list[list.length - 1];
+    const kickoff = parseDate(latest.commence_time);
+    const updated = parseDate(latest.timestamp);
+
+    if (!kickoff || !updated) continue;
+
+    // Do not display matches that started more than 3 hours ago.
+    if (now - kickoff.getTime() > maxKickoffAge) continue;
+
+    // Do not display old records as if they were current odds.
+    if (now - updated.getTime() > maxSnapshotAge) continue;
+
+    const statusText = String(
+      latest.status || latest.event_status || ""
+    ).toUpperCase();
+
+    if (["COMPLETED", "FINISHED", "FT", "ENDED", "CANCELLED"].includes(statusText)) {
+      continue;
+    }
+
+    active.push({
+      id,
+      history: list,
+      latest,
+      status: kickoff.getTime() <= now ? "LIVE" : "PREMATCH"
+    });
+  }
+
+  return active;
+}
+
+function buildRows() {
+  const output = [];
+
+  for (const event of events) {
+    const snapshot = event.latest;
+    const prices = Array.isArray(snapshot.prices) ? snapshot.prices : [];
+
+    // A group contains the same market and the same line.
+    const groups = new Map();
+
+    for (const price of prices) {
+      const market = String(price.market || "").toLowerCase();
+      const odd = number(price.price);
+
+      if (!["h2h", "totals", "spreads"].includes(market)) continue;
+      if (odd <= 1 || !price.book || !price.selection) continue;
+
+      const point = pointValue(price.point);
+      const line = lineGroupValue(market, point);
+
+      const groupKey = [
+        market,
+        line,
+        String(price.description || "")
+      ].join("|");
+
+      if (!groups.has(groupKey)) {
+        groups.set(groupKey, {
+          market,
+          line,
+          point,
+          outcomes: new Map()
+        });
+      }
+
+      const group = groups.get(groupKey);
+      const outcomeKey = String(price.selection);
+
+      if (!group.outcomes.has(outcomeKey)) {
+        group.outcomes.set(outcomeKey, {
+          selection: outcomeKey,
+          pricesByBook: new Map()
+        });
+      }
+
+      const outcome = group.outcomes.get(outcomeKey);
+      const old = outcome.pricesByBook.get(price.book);
+
+      // Keep the best current price for this exact outcome/book.
+      if (!old || odd > old.price) {
+        outcome.pricesByBook.set(price.book, {
+          price: odd,
+          bookKey: price.book_key || price.book
+        });
+      }
+    }
+
+    for (const group of groups.values()) {
+      const outcomes = [...group.outcomes.values()];
+
+      // Fair probability is only calculated when at least two outcomes
+      // exist in the same market and line.
+      const averageOdds = outcomes.map(outcome => {
+        const values = [...outcome.pricesByBook.values()]
+          .map(item => item.price)
+          .filter(value => value > 1);
+
+        if (!values.length) return 0;
+
+        return values.reduce((a, b) => a + b, 0) / values.length;
       });
-      const bestEntry=Object.entries(bookOdds).sort((a,b)=>b[1]-a[1])[0];
-      outcomes.forEach(outcome=>{
-        const best=bestEntry?bestEntry[1]:0;
-        const bestBook=bestEntry?bestEntry[0]:"";
-        const probability=probabilities[outcome]||0;
-        const ev=best>1?(best*probability-1)*100:-100;
+
+      const implied = averageOdds.map(odd => odd > 1 ? 1 / odd : 0);
+      const totalImplied = implied.reduce((a, b) => a + b, 0);
+
+      outcomes.forEach((outcome, index) => {
+        const fairProbability =
+          outcomes.length >= 2 && totalImplied > 0
+            ? implied[index] / totalImplied
+            : null;
+
+        const entries = [...outcome.pricesByBook.entries()]
+          .map(([book, item]) => ({
+            book,
+            price: item.price,
+            bookKey: item.bookKey
+          }))
+          .sort((a, b) => b.price - a.price);
+
+        if (!entries.length) return;
+
         output.push({
-          event,m,market:items[0].market,line:items[0].point,
-          outcome,probability,bookOdds,best,bestBook,ev,
-          groupKey:key
+          event,
+          market: group.market,
+          line: group.point,
+          selection: outcome.selection,
+          fairProbability,
+          pricesByBook: outcome.pricesByBook,
+          best: entries[0]
         });
       });
-    });
+    }
+  }
+
+  return output;
+}
+
+function getSelectedPrice(row) {
+  const selectedBook = $("bookFilter").value;
+
+  if (selectedBook === "__BEST__") {
+    return row.best;
+  }
+
+  const item = row.pricesByBook.get(selectedBook);
+
+  if (!item) return null;
+
+  return {
+    book: selectedBook,
+    price: item.price,
+    bookKey: item.bookKey
+  };
+}
+
+function populateFilters() {
+  const keepBook = $("bookFilter").value;
+  const keepCountry = $("countryFilter").value;
+
+  bookmakerNames = [...new Set(
+    events.flatMap(event =>
+      (event.latest.prices || [])
+        .map(price => price.book)
+        .filter(Boolean)
+    )
+  )].sort();
+
+  const countries = [...new Set(
+    events.map(event =>
+      event.latest.country_name || event.latest.country
+    ).filter(Boolean)
+  )].sort();
+
+  $("bookFilter").innerHTML =
+    '<option value="__BEST__">Best available</option>' +
+    bookmakerNames.map(book =>
+      `<option value="${esc(book)}">${esc(book)}</option>`
+    ).join("");
+
+  $("countryFilter").innerHTML =
+    '<option value="">All countries</option>' +
+    countries.map(country =>
+      `<option value="${esc(country)}">${esc(country)}</option>`
+    ).join("");
+
+  if (bookmakerNames.includes(keepBook)) {
+    $("bookFilter").value = keepBook;
+  } else {
+    $("bookFilter").value = "__BEST__";
+  }
+
+  if (countries.includes(keepCountry)) {
+    $("countryFilter").value = keepCountry;
+  }
+}
+
+function applyFilters() {
+  const query = $("search").value.trim().toLowerCase();
+  const country = $("countryFilter").value;
+  const market = $("marketFilter").value;
+  const status = $("statusFilter").value;
+
+  visibleRows = allRows.filter(row => {
+    const snapshot = row.event.latest;
+    const selected = getSelectedPrice(row);
+
+    if (!selected || selected.price <= 1) return false;
+
+    const text = [
+      snapshot.home,
+      snapshot.away,
+      snapshot.competition,
+      snapshot.country_name,
+      row.selection
+    ].join(" ").toLowerCase();
+
+    const rowCountry =
+      snapshot.country_name || snapshot.country || "";
+
+    if (query && !text.includes(query)) return false;
+    if (country && rowCountry !== country) return false;
+    if (market && row.market !== market) return false;
+    if (status && row.event.status !== status) return false;
+
+    return true;
   });
-  return output.sort((a,b)=>b.ev-a.ev);
-}
-function populateFilters(){
-  const leagues=[...new Set(events.map(e=>e.latest.competition).filter(Boolean))].sort();
-  const matches=[...new Set(events.map(e=>e.latest.home+" vs "+e.latest.away))].sort();
-  const keepLeague=$("league").value,keepMatch=$("matchFilter").value;
-  $("league").innerHTML='<option value="">All leagues</option>'+leagues.map(x=>`<option>${esc(x)}</option>`).join("");
-  $("matchFilter").innerHTML='<option value="">All matches</option>'+matches.map(x=>`<option>${esc(x)}</option>`).join("");
-  $("league").value=keepLeague;$("matchFilter").value=keepMatch;
-  const keepBook=$("targetBook").value;
-  $("targetBook").innerHTML='<option value="__BEST__">★ Best available</option>'+
-    bookmakerNames.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
-  if(bookmakerNames.includes(keepBook))$("targetBook").value=keepBook;
-}
-function selectedPrice(row){
-  const book=$("targetBook").value;
-  if(book==="__BEST__")return {price:row.best,book:row.bestBook};
-  const price=row.bookOdds[book];
-  return {price:price||0,book};
-}
-function filterRows(){
-  const q=$("search").value.toLowerCase().trim();
-  const league=$("league").value,market=$("market").value;
-  const match=$("matchFilter").value,date=$("dateFilter").value;
-  visibleRows=allRows.filter(r=>{
-    const m=r.m,full=(m.home+" "+m.away+" "+m.competition+" "+r.outcome).toLowerCase();
-    const d=dateKey(m.commence_time),now=new Date(),today=dateKey(now);
-    const tomorrowDate=new Date(now);tomorrowDate.setDate(now.getDate()+1);
-    const tomorrow=dateKey(tomorrowDate);
-    const selected=selectedPrice(r);
-    return (!q||full.includes(q))&&(!league||m.competition===league)&&
-      (!market||r.market===market)&&(!match||(m.home+" vs "+m.away)===match)&&
-      (!date||(date==="today"&&d===today)||(date==="tomorrow"&&d===tomorrow))&&
-      selected.price>1;
+
+  visibleRows.sort((a, b) => {
+    const pa = getSelectedPrice(a);
+    const pb = getSelectedPrice(b);
+
+    const eva = a.fairProbability === null
+      ? -999
+      : (pa.price * a.fairProbability - 1) * 100;
+
+    const evb = b.fairProbability === null
+      ? -999
+      : (pb.price * b.fairProbability - 1) * 100;
+
+    return evb - eva;
   });
-  visibleRows.sort((a,b)=>{
-    const pa=selectedPrice(a),pb=selectedPrice(b);
-    const eva=pa.price>1?(pa.price*a.probability-1)*100:-999;
-    const evb=pb.price>1?(pb.price*b.probability-1)*100:-999;
-    return evb-eva;
-  });
-  page=1;render();
+
+  page = 1;
+  render();
 }
-function shortBook(name){
-  const words=String(name).split(/[\s_-]+/);
-  return words.length>1?words.map(w=>w[0]).join("").slice(0,3).toUpperCase():name.slice(0,3).toUpperCase();
-}
-function render(){
-  const head=$("headRow");
-  [...head.querySelectorAll(".dynamic-book")].forEach(x=>x.remove());
-  bookmakerNames.forEach(book=>{
-    const th=document.createElement("th");
-    th.className="book-head dynamic-book";
-    th.innerHTML=`<div class="book-logo">${esc(shortBook(book))}</div><div class="book-name" title="${esc(book)}">${esc(book)}</div>`;
+
+function render() {
+  const head = $("headRow");
+
+  head.querySelectorAll(".dynamic-book").forEach(node => node.remove());
+
+  bookmakerNames.forEach(book => {
+    const th = document.createElement("th");
+    th.className = "dynamic-book";
+    th.textContent = book;
     head.appendChild(th);
   });
-  const start=(page-1)*PAGE_SIZE,items=visibleRows.slice(start,start+PAGE_SIZE);
-  const pages=Math.max(1,Math.ceil(visibleRows.length/PAGE_SIZE));
-  $("pageInfo").textContent=page+" / "+pages;
-  $("prev").disabled=page<=1;$("next").disabled=page>=pages;
-  if(!items.length){
-    $("rows").innerHTML=`<tr><td colspan="${7+bookmakerNames.length}" class="empty"><strong>No matching odds</strong>Try changing your filters or selected bookmaker.</td></tr>`;
+
+  const pages = Math.max(1, Math.ceil(visibleRows.length / PAGE_SIZE));
+  const start = (page - 1) * PAGE_SIZE;
+  const current = visibleRows.slice(start, start + PAGE_SIZE);
+
+  $("pageInfo").textContent = `${page} / ${pages}`;
+  $("prev").disabled = page <= 1;
+  $("next").disabled = page >= pages;
+  $("activeCount").textContent = `${visibleRows.length} market selections`;
+  $("tableSub").textContent =
+    `${events.length} active matches · ${bookmakerNames.length} bookmakers`;
+
+  if (!current.length) {
+    $("rows").innerHTML = `
+      <tr><td colspan="${7 + bookmakerNames.length}" class="empty">
+        <strong>No active market selections</strong>
+        No current odds match these filters. Old matches are automatically excluded.
+      </td></tr>`;
     return;
   }
-  $("rows").innerHTML=items.map(r=>{
-    const selected=selectedPrice(r);
-    const ev=(selected.price*r.probability-1)*100;
-    const date=new Date(r.m.commence_time);
-    const dateText=isNaN(date)?"":date.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-    const line=r.line===null||r.line===undefined?"—":esc(r.line);
-    const hit=(r.probability*100).toFixed(1)+"%";
-    const live=r.m.status==="LIVE";
-    const bookCells=bookmakerNames.map(book=>{
-      const price=r.bookOdds[book];
-      const isBest=price&&price===Math.max(...Object.values(r.bookOdds));
-      return `<td class="book-cell ${isBest?"best":""}">${price?fmt(price):"—"}</td>`;
+
+  $("rows").innerHTML = current.map(row => {
+    const snapshot = row.event.latest;
+    const selected = getSelectedPrice(row);
+    const fair = row.fairProbability;
+
+    const ev = fair === null
+      ? null
+      : (selected.price * fair - 1) * 100;
+
+    const kickoff = parseDate(snapshot.commence_time);
+    const kickoffText = kickoff
+      ? kickoff.toLocaleString([], {
+          month:"short", day:"numeric",
+          hour:"2-digit", minute:"2-digit"
+        })
+      : "";
+
+    const statusBadge = row.event.status === "LIVE"
+      ? '<span class="status live">LIVE</span>'
+      : '<span class="status pre">PREMATCH</span>';
+
+    const lineText = row.line === null || row.line === undefined
+      ? "—"
+      : esc(row.line);
+
+    const fairText = fair === null
+      ? "—"
+      : `${(fair * 100).toFixed(1)}%`;
+
+    const evHtml = ev === null
+      ? '<span class="ev na">N/A</span>'
+      : `<span class="ev ${ev < 0 ? "negative" : ""}">${ev >= 0 ? "+" : ""}${ev.toFixed(1)}%</span>`;
+
+    const bookCells = bookmakerNames.map(book => {
+      const item = row.pricesByBook.get(book);
+      if (!item) return '<td class="book-col">—</td>';
+
+      const isBest = Math.abs(item.price - row.best.price) < 0.00001;
+
+      return `<td class="book-col ${isBest ? "best-price" : ""}">
+        ${formatOdd(item.price)}
+      </td>`;
     }).join("");
+
     return `<tr>
-      <td class="game">${esc(r.m.home)} vs ${esc(r.m.away)}
-        <small>${esc(r.m.country||"")} · ${esc(r.m.competition||"")}<br>${esc(dateText)} ${live?'<span class="status live">LIVE</span>':''}</small>
+      <td class="game-cell">
+        <div class="teams">${esc(snapshot.home)} vs ${esc(snapshot.away)}</div>
+        <div class="meta">
+          ${esc(snapshot.country_name || snapshot.country || "")}
+          · ${esc(snapshot.competition || "")}
+          · ${esc(kickoffText)}
+          ${statusBadge}
+        </div>
       </td>
-      <td class="bet">${esc(r.outcome)}</td>
-      <td class="line">${line}</td>
-      <td class="market">${esc(marketName(r.market))}</td>
-      <td class="target-odd">${fmt(selected.price)}<small>${esc(selected.book)}</small></td>
-      <td><span class="ev ${ev<0?"negative":""}">${ev>=0?"+":""}${ev.toFixed(1)}%</span></td>
-      <td class="hit">${hit}</td>
+      <td class="market-cell">${esc(marketLabel(row.market))}</td>
+      <td class="selection-cell">${esc(row.selection)}</td>
+      <td class="line-cell">${lineText}</td>
+      <td>
+        <div class="best-odd">${formatOdd(selected.price)}</div>
+        <div class="best-book">${esc(selected.book)}</div>
+      </td>
+      <td>${evHtml}</td>
+      <td class="prob">${fairText}</td>
       ${bookCells}
     </tr>`;
   }).join("");
-  $("notice").textContent=`NEXUS ODDS · ${visibleRows.length} market lines · ${snapshots.length} recorded snapshots · Updated ${new Date().toLocaleTimeString()}`;
 }
-async function loadData(){
-  $("refresh").textContent="…";
-  try{
-    const response=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const data=await response.json();
-    snapshots=Array.isArray(data)?data:(data.snapshots||[]);
-    events=latestEvents(snapshots);
-    bookmakerNames=[...new Set(snapshots.flatMap(s=>(s.prices||[]).map(p=>p.book).filter(Boolean)))].sort();
-    allRows=makeRows();
+
+function updateStats() {
+  const uniqueBooks = new Set();
+  const latestTimes = [];
+
+  for (const event of events) {
+    const snapshot = event.latest;
+
+    for (const price of snapshot.prices || []) {
+      if (price.book) uniqueBooks.add(price.book);
+    }
+
+    const date = parseDate(snapshot.timestamp);
+    if (date) latestTimes.push(date);
+  }
+
+  $("matchCount").textContent = events.length;
+  $("snapshotCount").textContent = events.length;
+  $("bookCount").textContent = uniqueBooks.size;
+
+  if (latestTimes.length) {
+    const latest = new Date(Math.max(...latestTimes.map(d => d.getTime())));
+    $("lastUpdate").textContent = latest.toLocaleTimeString([], {
+      hour:"2-digit", minute:"2-digit"
+    });
+    $("updateDate").textContent = latest.toLocaleDateString();
+  } else {
+    $("lastUpdate").textContent = "—";
+    $("updateDate").textContent = "No current data";
+  }
+}
+
+async function loadData() {
+  $("refresh").textContent = "LOADING...";
+  $("refresh").disabled = true;
+
+  try {
+    const response = await fetch(
+      DATA_URL + "?t=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    snapshots = Array.isArray(data)
+      ? data
+      : (Array.isArray(data.snapshots) ? data.snapshots : []);
+
+    events = getLatestEvents(snapshots);
+
     populateFilters();
-    filterRows();
-  }catch(error){
-    $("rows").innerHTML=`<tr><td colspan="10" class="empty"><strong>Could not load odds history</strong>${esc(error.message)}<br>Check data/odds_history.json</td></tr>`;
-    $("notice").textContent="NEXUS ODDS · DATA CONNECTION ERROR";
-  }finally{$("refresh").textContent="↻";}
+    allRows = buildRows();
+
+    updateStats();
+    applyFilters();
+
+    $("connection").textContent = "DATA CONNECTED";
+  } catch (error) {
+    $("connection").textContent = "DATA ERROR";
+    $("rows").innerHTML = `
+      <tr><td colspan="10" class="empty">
+        <strong>Could not load odds history</strong>
+        ${esc(error.message)}<br>
+        Check data/odds_history.json and GitHub Pages deployment.
+      </td></tr>`;
+    $("tableSub").textContent = "Waiting for valid scanner data";
+  } finally {
+    $("refresh").textContent = "↻ REFRESH";
+    $("refresh").disabled = false;
+  }
 }
-["targetBook","league","market","matchFilter","dateFilter"].forEach(id=>$(id).addEventListener("change",filterRows));
-$("search").addEventListener("input",filterRows);
-$("refresh").addEventListener("click",loadData);
-$("prev").addEventListener("click",()=>{if(page>1){page--;render();}});
-$("next").addEventListener("click",()=>{if(page<Math.ceil(visibleRows.length/PAGE_SIZE)){page++;render();}});
-$("pause").addEventListener("click",()=>{
-  paused=!paused;$("pause").textContent=paused?"Ⅱ Paused":"▷ Live";
-  $("pause").classList.toggle("active",!paused);
+
+[
+  "bookFilter",
+  "countryFilter",
+  "marketFilter",
+  "statusFilter"
+].forEach(id => $(id).addEventListener("change", applyFilters));
+
+$("search").addEventListener("input", applyFilters);
+$("refresh").addEventListener("click", loadData);
+
+$("prev").addEventListener("click", () => {
+  if (page > 1) {
+    page--;
+    render();
+  }
 });
-$("filters").addEventListener("click",()=>{
-  const bar=$("league").closest(".control");
-  bar.style.display=bar.style.display==="none"?"flex":"none";
-  $("market").closest(".control").style.display=bar.style.display;
-  $("matchFilter").closest(".control").style.display=bar.style.display;
-  $("dateFilter").closest(".control").style.display=bar.style.display;
+
+$("next").addEventListener("click", () => {
+  if (page < Math.ceil(visibleRows.length / PAGE_SIZE)) {
+    page++;
+    render();
+  }
 });
-$("learn").addEventListener("click",()=>{
-  alert("NEXUS EDGE: +EV compares the selected bookmaker price with the no-vig consensus probability calculated from the available bookmaker odds. % TO HIT is an estimate from that same market consensus, not a guaranteed result.");
+
+$("toggleFilters").addEventListener("click", () => {
+  $("filters").classList.toggle("hidden");
 });
+
 loadData();
-setInterval(()=>{if(!paused)loadData();},60000);
+setInterval(loadData, 60000);
 </script>
 </body>
 </html>
