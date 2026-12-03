@@ -8078,5 +8078,1835 @@
         "price": 1.8
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-03T02:05:45.275584+00:00",
+    "event_id": "6faaa0ef79c0f190b583f11f7df6181b",
+    "sport_key": "soccer_mexico_ligamx",
+    "competition": "Liga MX",
+    "country": "MX",
+    "country_name": "Mexico",
+    "home": "Toluca",
+    "away": "Cruz Azul",
+    "home_team": "Toluca",
+    "away_team": "Cruz Azul",
+    "commence_time": "2026-12-03T02:00:00Z",
+    "status": "LIVE",
+    "score": {
+      "home": null,
+      "away": null
+    },
+    "prices": [
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 2.8
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.04
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.35
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.5
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.18
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.17
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.14
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.57
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.5,
+        "price": 1.68
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": -0.5,
+        "price": 2.15
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.68
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.18
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.19
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.17
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.5
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.25,
+        "price": 1.97
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": -0.25,
+        "price": 1.91
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.75,
+        "price": 1.92
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.75,
+        "price": 1.95
+      },
+      {
+        "book": "888sport",
+        "book_key": "sport888",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 2.9
+      },
+      {
+        "book": "888sport",
+        "book_key": "sport888",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.1
+      },
+      {
+        "book": "888sport",
+        "book_key": "sport888",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.25
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.23
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.23
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.54
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.0,
+        "price": 2.34
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": 0.0,
+        "price": 1.63
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.77
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.1
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.25
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.28
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.75
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.5,
+        "price": 1.74
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": -0.5,
+        "price": 2.28
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.78
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.22
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.15
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.2
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.5
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.5,
+        "price": 1.65
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": -0.5,
+        "price": 2.2
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.75
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.0
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.0
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.16
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.55
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.56
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.23
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 2.65
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 1.93
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.15
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.43
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.08
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.37
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.06
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.93
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.5,
+        "price": 1.78
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": -0.5,
+        "price": 2.06
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 3.0,
+        "price": 2.08
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 3.0,
+        "price": 1.75
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 2.88
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.2
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.3
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 4.5,
+        "price": 5.05
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 4.5,
+        "price": 1.1
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.1
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.11
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.45
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "spreads",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": 0.0,
+        "price": 2.27
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "spreads",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": 0.0,
+        "price": 1.57
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 3.5,
+        "price": 2.51
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 3.5,
+        "price": 1.48
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.0
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.16
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.55
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.56
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 2.23
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 2.88
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.2
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.3
+      },
+      {
+        "book": "Betfair",
+        "book_key": "betfair_ex_eu",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 3.2
+      },
+      {
+        "book": "Betfair",
+        "book_key": "betfair_ex_eu",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.32
+      },
+      {
+        "book": "Betfair",
+        "book_key": "betfair_ex_eu",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.8
+      },
+      {
+        "book": "Betclic (FR)",
+        "book_key": "betclic_fr",
+        "market": "h2h",
+        "selection": "Cruz Azul",
+        "name": "Cruz Azul",
+        "description": "",
+        "point": null,
+        "price": 2.63
+      },
+      {
+        "book": "Betclic (FR)",
+        "book_key": "betclic_fr",
+        "market": "h2h",
+        "selection": "Toluca",
+        "name": "Toluca",
+        "description": "",
+        "point": null,
+        "price": 2.08
+      },
+      {
+        "book": "Betclic (FR)",
+        "book_key": "betclic_fr",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.12
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-03T02:05:45.275969+00:00",
+    "event_id": "5037651467988b49647de79c0318705f",
+    "sport_key": "soccer_mexico_ligamx",
+    "competition": "Liga MX",
+    "country": "MX",
+    "country_name": "Mexico",
+    "home": "Monterrey",
+    "away": "Guadalajara",
+    "home_team": "Monterrey",
+    "away_team": "Guadalajara",
+    "commence_time": "2026-12-04T03:00:00Z",
+    "status": "PREMATCH",
+    "score": {
+      "home": null,
+      "away": null
+    },
+    "prices": [
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.8
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.42
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.2
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.92
+      },
+      {
+        "book": "Betsson",
+        "book_key": "betsson",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.82
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.8
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.42
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.2
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.92
+      },
+      {
+        "book": "Nordic Bet",
+        "book_key": "nordicbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.82
+      },
+      {
+        "book": "Betfair",
+        "book_key": "betfair_ex_eu",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.82
+      },
+      {
+        "book": "Betfair",
+        "book_key": "betfair_ex_eu",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.58
+      },
+      {
+        "book": "Betfair",
+        "book_key": "betfair_ex_eu",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.6
+      },
+      {
+        "book": "888sport",
+        "book_key": "sport888",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.7
+      },
+      {
+        "book": "888sport",
+        "book_key": "sport888",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.3
+      },
+      {
+        "book": "888sport",
+        "book_key": "sport888",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.0
+      },
+      {
+        "book": "William Hill",
+        "book_key": "williamhill",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.7
+      },
+      {
+        "book": "William Hill",
+        "book_key": "williamhill",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.3
+      },
+      {
+        "book": "William Hill",
+        "book_key": "williamhill",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.0
+      },
+      {
+        "book": "William Hill",
+        "book_key": "williamhill",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.95
+      },
+      {
+        "book": "William Hill",
+        "book_key": "williamhill",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.8
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.9
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.45
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.55
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": 0.0,
+        "price": 2.05
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": 0.0,
+        "price": 1.74
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.94
+      },
+      {
+        "book": "BetOnline.ag",
+        "book_key": "betonlineag",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.82
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.5
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.4
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.15
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.83
+      },
+      {
+        "book": "LeoVegas (SE)",
+        "book_key": "leovegas_se",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.81
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.43
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.33
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.05
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.77
+      },
+      {
+        "book": "PMU (FR)",
+        "book_key": "pmu_fr",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.75
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.6
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.5
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.3
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.85
+      },
+      {
+        "book": "Unibet (SE)",
+        "book_key": "unibet_se",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.83
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.6
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.5
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.3
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.85
+      },
+      {
+        "book": "Unibet (NL)",
+        "book_key": "unibet_nl",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.83
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.97
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.41
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.29
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": 0.5,
+        "price": 1.6
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": -0.5,
+        "price": 2.31
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.92
+      },
+      {
+        "book": "GTbets",
+        "book_key": "gtbets",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.86
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.76
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.56
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.5
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": 0.0,
+        "price": 2.02
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": 0.0,
+        "price": 1.88
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 2.02
+      },
+      {
+        "book": "Matchbook",
+        "book_key": "matchbook",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.87
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.9
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.45
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.3
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": 1.0,
+        "price": 1.23
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": -1.0,
+        "price": 3.75
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.97
+      },
+      {
+        "book": "Coolbet",
+        "book_key": "coolbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.84
+      },
+      {
+        "book": "Betclic (FR)",
+        "book_key": "betclic_fr",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.73
+      },
+      {
+        "book": "Betclic (FR)",
+        "book_key": "betclic_fr",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.22
+      },
+      {
+        "book": "Betclic (FR)",
+        "book_key": "betclic_fr",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.1
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.83
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.5
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.41
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": -0.0,
+        "price": 2.07
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": 0.0,
+        "price": 1.82
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 2.02
+      },
+      {
+        "book": "Pinnacle",
+        "book_key": "pinnacle",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.84
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.86
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.36
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.2
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": 0.0,
+        "price": 2.04
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": 0.0,
+        "price": 1.7
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.93
+      },
+      {
+        "book": "Marathon Bet",
+        "book_key": "marathonbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.8
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "h2h",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": null,
+        "price": 2.89
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "h2h",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": null,
+        "price": 2.38
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "h2h",
+        "selection": "Draw",
+        "name": "Draw",
+        "description": "",
+        "point": null,
+        "price": 3.2
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "spreads",
+        "selection": "Guadalajara",
+        "name": "Guadalajara",
+        "description": "",
+        "point": 0.0,
+        "price": 2.04
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "spreads",
+        "selection": "Monterrey",
+        "name": "Monterrey",
+        "description": "",
+        "point": 0.0,
+        "price": 1.7
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "totals",
+        "selection": "Over",
+        "name": "Over",
+        "description": "",
+        "point": 2.5,
+        "price": 1.93
+      },
+      {
+        "book": "1xBet",
+        "book_key": "onexbet",
+        "market": "totals",
+        "selection": "Under",
+        "name": "Under",
+        "description": "",
+        "point": 2.5,
+        "price": 1.8
+      }
+    ]
   }
 ]
