@@ -1,708 +1,361 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b12">
-<title>NEXUS ODDS | Trading Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS ODDS | Edge Terminal</title>
 <style>
 :root{
- --bg:#070b12;--panel:#0d1521;--panel2:#111d2b;
- --border:#1d2c40;--text:#edf5ff;--muted:#8294aa;
- --blue:#2685ff;--cyan:#35d5f5;--green:#20d69a;
- --red:#ff6478;--yellow:#f6c65b
+  --bg:#0b0b0c;--panel:#101112;--panel2:#151719;--line:#252729;
+  --text:#e8e9eb;--muted:#85898e;--green:#00d084;--cyan:#16c9dc;
+  --blue:#2588ff;--red:#ff5968;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-.app{max-width:1450px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(135deg,#1478ff,#27d4ee);display:grid;place-items:center;font-size:23px;font-weight:900}
-.brand h1{font-size:21px;letter-spacing:2px;margin:0}
-.brand p{font-size:10px;color:var(--cyan);letter-spacing:2px;margin:5px 0 0}
-.connection{font-size:10px;color:var(--green);border:1px solid #1d443e;background:#0b1918;padding:9px 13px;border-radius:30px}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:23px}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:14px 16px}
-.stat label{font-size:9px;color:var(--muted);letter-spacing:1.2px}
-.stat strong{display:block;font-size:24px;margin-top:7px}
-.stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.section-title{font-size:11px;letter-spacing:1.6px;color:var(--muted);margin:0 0 12px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
-input,select{background:var(--panel);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:11px 12px;outline:none}
-input{flex:1;min-width:190px}
-select{min-width:130px}
-button{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(1.15)}
-#updateText{font-size:10px;color:var(--muted);margin:0 0 12px}
-.matches{display:grid;gap:10px}
-.match{border:1px solid var(--border);background:var(--panel);border-radius:12px;overflow:hidden}
-.match-top{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(210px,1fr) 100px;align-items:center;gap:15px;padding:14px 16px;cursor:pointer}
-.match-top:hover{background:#101b29}
-.league{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:6px}
-.teams{font-size:15px;font-weight:750}
-.match-time{font-size:10px;color:var(--muted);margin-top:5px}
-.odds{display:flex;gap:7px}
-.odd{flex:1;background:var(--panel2);border:1px solid var(--border);padding:8px 5px;text-align:center;border-radius:7px}
-.odd label{display:block;font-size:8px;color:var(--muted);margin-bottom:5px}
-.odd strong{font-size:14px}
-.match-meta{text-align:right}
-.status{font-size:9px;color:#58baff;background:#10243a;padding:5px 8px;border-radius:5px}
-.status.live{color:#ff8494;background:#32151e}
-.open{font-size:9px;color:var(--cyan);margin-top:9px}
-.movement{font-size:10px;font-weight:700;margin-top:6px}
-.down{color:var(--red)}.up{color:var(--green)}
-.details{display:none;border-top:1px solid var(--border);padding:16px}
-.match.expanded .details{display:block}
-.chart-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.chart-toolbar select{font-size:10px;padding:9px;min-width:120px}
-.chart-title{font-size:11px;color:var(--muted);margin-right:auto;letter-spacing:1px}
-.chart-box{position:relative;background:#09111c;border:1px solid var(--border);border-radius:10px;padding:12px}
-.chart-box canvas{width:100%;height:260px;display:block;cursor:crosshair}
-.tooltip{display:none;position:absolute;z-index:5;pointer-events:none;background:#17283b;border:1px solid #34516e;border-radius:8px;padding:9px 12px;font-size:11px;line-height:1.7;box-shadow:0 8px 25px #0008;white-space:nowrap}
-.chart-note{font-size:10px;color:var(--muted);margin-top:9px}
-.price-table{margin-top:13px;overflow-x:auto;border:1px solid var(--border);border-radius:8px}
-table{width:100%;border-collapse:collapse;min-width:570px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-size:10px}
-th{color:var(--muted);background:var(--panel2);font-size:9px;letter-spacing:1px}
-td.price{font-weight:800;font-size:12px}
-.empty{text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:10px;background:var(--panel)}
-.footer{border-top:1px solid var(--border);margin-top:28px;padding-top:15px;color:#62748a;font-size:9px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:750px){
- .app{padding:14px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .match-top{grid-template-columns:1fr auto;gap:10px}
- .odds{grid-column:1/-1;grid-row:2}
- .match-meta{grid-column:2;grid-row:1}
- .chart-box canvas{height:220px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;font-size:13px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:50px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  gap:20px;padding:0 12px;white-space:nowrap;overflow-x:auto;background:#0d0e0f;
+  position:sticky;top:0;z-index:5
+}
+.control{
+  display:flex;align-items:center;gap:8px;color:#aeb2b7;background:transparent;
+  border:1px solid transparent;padding:8px 10px;border-radius:8px;font-size:12px
+}
+.control:hover{background:#17191b;border-color:#303438}
+.control select,.control input{background:transparent;color:#ddd;border:0;outline:0;width:auto;padding:0}
+.control select option{background:#17191b}
+.book-control{border:1px solid #087f8d;background:#092328;color:#58e1ed;border-radius:10px}
+.book-control select{color:#58e1ed;font-weight:700}
+.search{min-width:190px;flex:1}
+.search input{width:100%;min-width:140px}
+.right-controls{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{border:1px solid #25292c;border-radius:20px;padding:7px 12px;color:#aeb2b7;background:#111314;font-size:11px}
+.pill.active{color:var(--cyan);border-color:#087b89;background:#082126}
+.refresh{width:34px;height:34px;border:1px solid #087b89;border-radius:9px;background:#08252b;color:var(--cyan);font-size:18px}
+.wrap{width:100%;overflow:hidden}
+.table-scroll{width:100%;overflow:auto;max-height:calc(100vh - 50px)}
+table{border-collapse:collapse;min-width:1250px;width:100%;table-layout:fixed}
+thead{position:sticky;top:0;z-index:3;background:#101112}
+th{
+  height:68px;border-bottom:2px solid #087b89;color:#aeb2b7;font-size:10px;
+  font-weight:600;letter-spacing:.7px;text-align:center;padding:8px 5px;
+  white-space:nowrap;background:#101112
+}
+th:first-child,td:first-child{width:185px}
+th:nth-child(2),td:nth-child(2){width:130px}
+th:nth-child(3),td:nth-child(3){width:65px}
+th:nth-child(4),td:nth-child(4){width:95px}
+th:nth-child(5),td:nth-child(5){width:85px}
+th:nth-child(6),td:nth-child(6){width:75px}
+th.book-head,td.book-cell{width:76px;min-width:76px}
+th:nth-child(6),td:nth-child(6){border-right:1px solid #3b3e40}
+.book-logo{
+  width:27px;height:27px;margin:0 auto 4px;border-radius:6px;display:grid;
+  place-items:center;background:#171a1c;border:1px solid #303438;color:#f3f4f5;
+  font-weight:800;font-size:11px
+}
+.book-name{font-size:9px;color:#9da2a7;max-width:70px;overflow:hidden;text-overflow:ellipsis;margin:auto}
+th small{display:block;color:#777e84;font-size:9px;font-weight:400;margin-top:3px}
+tbody tr{height:68px;border-bottom:1px solid #292b2d}
+tbody tr:hover{background:#151718}
+td{padding:9px 7px;text-align:center;color:#c5c8cb;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game{text-align:center;white-space:normal;line-height:1.35;font-weight:650;color:#e5e6e8}
+.game small{display:block;color:#777e84;font-size:9px;font-weight:400;margin-top:4px}
+.bet{font-weight:650;color:#dedfe1;white-space:normal}
+.line{color:#b4b8bc}
+.market{color:#a7abb0}
+.target-odd{font-weight:750;color:#f0f1f2;font-size:13px}
+.target-odd small{display:block;color:#777e84;font-size:9px;font-weight:400;margin-top:3px}
+.ev{
+  display:inline-block;min-width:53px;padding:6px 7px;border-radius:4px;
+  background:#073b2b;border:1px solid #087c50;color:#6af0b4;font-weight:750
+}
+.ev.negative{background:#35191c;border-color:#763038;color:#ff8790}
+.hit{color:#c4c8cb;font-variant-numeric:tabular-nums}
+.book-cell{font-variant-numeric:tabular-nums;color:#aeb2b7}
+.book-cell.best{background:#063326;color:#65edb1;box-shadow:inset 0 0 0 1px #087c50}
+.book-cell .volume{display:block;color:#70767b;font-size:9px;margin-top:3px}
+.book-cell.best .volume{color:#4cae89}
+.empty{padding:65px 20px;text-align:center;color:#888}
+.empty strong{display:block;color:#eee;margin-bottom:8px}
+.status{display:inline-block;font-size:9px;padding:3px 6px;border-radius:4px;background:#172b30;color:#6de0e8;margin-top:4px}
+.status.live{background:#35191c;color:#ff7581}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;height:43px;background:#0c0d0e;
+  border-top:1px solid #292b2d;display:flex;align-items:center;justify-content:center;
+  gap:15px;z-index:6
+}
+.bottom button{background:#151719;border:1px solid #303438;color:#ddd;border-radius:6px;padding:6px 12px;font-size:11px}
+.bottom button:disabled{opacity:.35;cursor:default}
+#pageInfo{font-size:11px;color:#8a8e92}
+.notice{position:fixed;left:12px;bottom:12px;color:#777;font-size:10px;z-index:2}
+@media(max-width:700px){
+  .topbar{gap:7px}.right-controls{margin-left:0}
+  th:first-child,td:first-child{width:155px}
+  .bottom{justify-content:flex-end;padding-right:15px}
 }
 </style>
 </head>
 <body>
-<div class="app">
-<header>
- <div class="brand">
-  <div class="logo">N</div>
-  <div><h1>NEXUS ODDS</h1><p>MARKET MOVEMENT TERMINAL</p></div>
- </div>
- <div class="connection"><span class="dot"></span>DATA CONNECTED</div>
-</header>
 
-<section class="stats">
- <div class="stat"><label>TRACKED MATCHES</label><strong id="matchCount">0</strong><small>Unique matches</small></div>
- <div class="stat"><label>ODDS SNAPSHOTS</label><strong id="snapshotCount">0</strong><small>Recorded updates</small></div>
- <div class="stat"><label>BOOKMAKERS</label><strong id="bookCount">0</strong><small>Unique bookmakers</small></div>
- <div class="stat"><label>LAST UPDATE</label><strong id="lastUpdate" style="font-size:13px">—</strong><small>Latest recorded data</small></div>
-</section>
+<div class="topbar">
+  <div class="control book-control">Book:
+    <select id="targetBook"><option value="__BEST__">★ Best available</option></select>
+  </div>
+  <div class="control">League
+    <select id="league"><option value="">All</option></select>
+  </div>
+  <div class="control">Stat
+    <select id="market">
+      <option value="">All markets</option>
+      <option value="h2h">Moneyline</option>
+      <option value="totals">Totals</option>
+      <option value="spreads">Spread</option>
+    </select>
+  </div>
+  <div class="control">Match
+    <select id="matchFilter"><option value="">All matches</option></select>
+  </div>
+  <div class="control">Date
+    <select id="dateFilter">
+      <option value="">All dates</option>
+      <option value="today">Today</option>
+      <option value="tomorrow">Tomorrow</option>
+    </select>
+  </div>
+  <div class="control search">⌕ <input id="search" placeholder="Search teams or leagues..."></div>
+  <div class="right-controls">
+    <button class="pill active" id="learn">◉ Learn</button>
+    <button class="pill" id="filters">▽ Filters</button>
+    <button class="pill active" id="pause">▷ Live</button>
+    <button class="refresh" id="refresh" title="Refresh">↻</button>
+  </div>
+</div>
 
-<h2 class="section-title">MATCH TRADING DASHBOARD</h2>
-<div class="toolbar">
- <input id="search" placeholder="Search match or league...">
- <select id="country"><option value="">All allowed countries</option></select>
- <select id="status">
-  <option value="">All matches</option>
-  <option value="PREMATCH">Prematch</option>
-  <option value="LIVE">Live</option>
- </select>
- <button id="refresh">↻ REFRESH</button>
+<div class="wrap">
+  <div class="table-scroll">
+    <table>
+      <thead><tr id="headRow">
+        <th>GAME ↕</th><th>BET ↕</th><th>LINE ↕</th><th>MARKET ↕</th>
+        <th id="targetHeader">ODDS</th><th>+EV% ↓</th><th>% TO HIT</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td colspan="20" class="empty">Loading NEXUS odds...</td></tr></tbody>
+    </table>
+  </div>
 </div>
-<p id="updateText">Loading market data...</p>
-<div class="matches" id="matches"><div class="empty">Loading NEXUS...</div></div>
-<div class="footer"><span>NEXUS ODDS · TRADING DASHBOARD</span><span>DATA REFRESH: 60 SECONDS</span></div>
+
+<div class="bottom">
+  <button id="prev">← Prev</button>
+  <span id="pageInfo">1 / 1</span>
+  <button id="next">Next →</button>
 </div>
+<div class="notice" id="notice">NEXUS ODDS · Connecting...</div>
 
 <script>
 const DATA_URL="./data/odds_history.json";
-let snapshots=[],groups=[];
+const PAGE_SIZE=25;
+let snapshots=[],events=[],allRows=[],visibleRows=[],page=1,paused=false;
+let bookmakerNames=[];
 
 const $=id=>document.getElementById(id);
-const fmt=n=>Number.isFinite(Number(n))?Number(n).toFixed(2):"—";
-const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const date=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?"—":d.toLocaleString();};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=v=>Number(v).toFixed(2);
+const marketName=m=>({h2h:"Moneyline",totals:"Total",spreads:"Spread",h2h_lay:"Moneyline Lay"}[m]||m);
+const dateKey=v=>{const d=new Date(v);return isNaN(d)?"":d.toLocaleDateString("en-CA")};
 
-/* STRICT COUNTRY WHITELIST */
-const ALLOWED_COUNTRIES={
- BR:["BR","BRAZIL"],
- MN:["MN","MONGOLIA"],
- IN:["IN","INDIA"],
- CO:["CO","COLOMBIA"],
- EG:["EG","EGYPT"],
- EC:["EC","ECUADOR"],
- JP:["JP","JAPAN"],
- PY:["PY","PARAGUAY"],
- GR:["GR","GREECE"],
- UY:["UY","URUGUAY"]
-};
-
-const COUNTRY_NAMES={
- BR:"Brazil",
- MN:"Mongolia",
- IN:"India",
- CO:"Colombia",
- EG:"Egypt",
- EC:"Ecuador",
- JP:"Japan",
- PY:"Paraguay",
- GR:"Greece",
- UY:"Uruguay"
-};
-
-function countryCodeOf(s){
- const candidates=[
-  s.country_code,s.countryCode,
-  s.country_name,s.countryName,
-  s.country,s.region
- ];
-
- for(const raw of candidates){
-  if(raw===undefined||raw===null)continue;
-  const value=String(raw).trim().toUpperCase();
-
-  for(const [code,aliases] of Object.entries(ALLOWED_COUNTRIES)){
-   if(aliases.includes(value))return code;
-  }
- }
- return null;
-}
-
-function isFootballSnapshot(s){
- const fields=[
-  s.sport,s.sport_key,s.sport_title,s.sport_name,
-  s.category,s.competition,s.league
- ].filter(Boolean).join(" ").toLowerCase();
-
- if(/e[- ]?sports|esports|esoccer|efootball|virtual|simulated|cyber/.test(fields)){
-  return false;
- }
-
- const sportFields=[
-  s.sport,s.sport_key,s.sport_title,s.sport_name
- ].filter(Boolean).join(" ").toLowerCase();
-
- if(sportFields&&!/(soccer|football)/.test(sportFields)){
-  return false;
- }
-
- return true;
-}
-
-function isAllowedSnapshot(s){
- return Boolean(countryCodeOf(s))&&isFootballSnapshot(s);
-}
-
-function getGroups(data){
- const map=new Map();
-
- data.forEach(s=>{
-  const id=String(
-   s.event_id||
-   ((s.home||s.home_team||"")+"-"+(s.away||s.away_team||""))
-  );
-
-  if(!map.has(id))map.set(id,[]);
-  map.get(id).push(s);
- });
-
- return [...map.values()].map(items=>{
-  items.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
-  return {items,latest:items[items.length-1]};
- }).sort((a,b)=>new Date(b.latest.timestamp)-new Date(a.latest.timestamp));
-}
-
-function matchingPrice(a,b){
- return a.book_key===b.book_key&&
-  a.market===b.market&&
-  a.selection===b.selection&&
-  String(a.point)===String(b.point)&&
-  String(a.description||"")===String(b.description||"");
-}
-
-function getHistory(items,price){
- const result=[];
-
- items.forEach(s=>{
-  (s.prices||[]).forEach(p=>{
-   if(matchingPrice(p,price)){
-    result.push({time:s.timestamp,price:Number(p.price)});
-   }
+function latestEvents(data){
+  const map=new Map();
+  data.forEach(s=>{
+    const id=String(s.event_id||s.home+"-"+s.away);
+    if(!map.has(id))map.set(id,[]);
+    map.get(id).push(s);
   });
- });
-
- return result.sort((a,b)=>new Date(a.time)-new Date(b.time));
-}
-
-function getPrevious(items,price){
- const points=getHistory(items,price);
- return points.length>1?points[points.length-2].price:null;
-}
-
-function quickOdds(prices,home,away){
- const find=name=>prices.find(p=>p.market==="h2h"&&p.selection===name);
-
- return [
-  ["HOME",find(home)?.price],
-  ["DRAW",find("Draw")?.price],
-  ["AWAY",find(away)?.price]
- ];
-}
-
-function buildCountries(){
- const select=$("country");
- const old=select.value;
- const present=new Set(groups.map(g=>g.latest._countryCode).filter(Boolean));
-
- select.innerHTML='<option value="">All allowed countries</option>';
-
- Object.keys(COUNTRY_NAMES).filter(code=>present.has(code)).forEach(code=>{
-  select.add(new Option(COUNTRY_NAMES[code],code));
- });
-
- if(present.has(old))select.value=old;
-}
-
-function drawChart(canvas,points,tooltip,priceLabel){
- const ctx=canvas.getContext("2d");
- const rect=canvas.getBoundingClientRect();
- const dpr=window.devicePixelRatio||1;
- const w=Math.max(300,rect.width),h=260;
-
- canvas.width=w*dpr;
- canvas.height=h*dpr;
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.clearRect(0,0,w,h);
-
- const left=55,right=18,top=18,bottom=35;
- const cw=w-left-right,ch=h-top-bottom;
-
- ctx.font="10px Arial";
- ctx.strokeStyle="#203047";
- ctx.fillStyle="#8294aa";
- ctx.lineWidth=1;
-
- if(!points.length){
-  ctx.fillText("No historical prices for this selection yet",left,110);
-  return;
- }
-
- const vals=points.map(p=>p.price);
- let min=Math.min(...vals),max=Math.max(...vals);
-
- if(min===max){min-=0.1;max+=0.1;}
-
- const pad=(max-min)*0.12;
- min=Math.max(1,min-pad);
- max=max+pad;
-
- const x=i=>left+(points.length===1?cw/2:i/(points.length-1)*cw);
- const y=v=>top+ch-(v-min)/(max-min)*ch;
-
- for(let i=0;i<=4;i++){
-  const yy=top+i*ch/4;
-  const val=max-i*(max-min)/4;
-  ctx.beginPath();
-  ctx.moveTo(left,yy);
-  ctx.lineTo(w-right,yy);
-  ctx.stroke();
-  ctx.fillText(val.toFixed(2),5,yy+3);
- }
-
- if(points.length===1){
-  ctx.fillStyle="#35d5f5";
-  ctx.beginPath();
-  ctx.arc(x(0),y(points[0].price),5,0,Math.PI*2);
-  ctx.fill();
- }else{
-  ctx.beginPath();
-
-  points.forEach((p,i)=>{
-   i?ctx.lineTo(x(i),y(p.price)):ctx.moveTo(x(i),y(p.price));
+  return [...map.entries()].map(([id,list])=>{
+    list.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+    return {id,history:list,latest:list[list.length-1]};
   });
+}
+function lineKey(p){
+  if(p.market==="h2h"||p.market==="h2h_lay")return "match";
+  return String(Math.abs(Number(p.point)||0));
+}
+function makeRows(){
+  const output=[];
+  events.forEach(event=>{
+    const m=event.latest,prices=m.prices||[];
+    const groups=new Map();
+    prices.forEach(p=>{
+      if(!p.book||!p.price||Number(p.price)<=1)return;
+      const key=[p.market,lineKey(p)].join("|");
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(p);
+    });
+    groups.forEach((items,key)=>{
+      const outcomes=[...new Set(items.map(p=>p.selection))];
+      const byOutcome={};
+      outcomes.forEach(outcome=>{
+        const vals=items.filter(p=>p.selection===outcome).map(p=>Number(p.price));
+        byOutcome[outcome]=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
+      });
+      const implied={};
+      outcomes.forEach(o=>{implied[o]=byOutcome[o]>1?1/byOutcome[o]:0});
+      const total=Object.values(implied).reduce((a,b)=>a+b,0);
+      if(!total)return;
+      const probabilities={};
+      outcomes.forEach(o=>probabilities[o]=implied[o]/total);
 
-  ctx.strokeStyle="#35d5f5";
-  ctx.lineWidth=2.5;
-  ctx.stroke();
-
-  const gradient=ctx.createLinearGradient(0,top,0,h-bottom);
-  gradient.addColorStop(0,"#35d5f533");
-  gradient.addColorStop(1,"#35d5f500");
-
-  ctx.lineTo(x(points.length-1),h-bottom);
-  ctx.lineTo(x(0),h-bottom);
-  ctx.closePath();
-  ctx.fillStyle=gradient;
-  ctx.fill();
-
-  points.forEach((p,i)=>{
-   ctx.beginPath();
-   ctx.arc(x(i),y(p.price),3,0,Math.PI*2);
-   ctx.fillStyle="#35d5f5";
-   ctx.fill();
+      const bookOdds={};
+      items.forEach(p=>{
+        const old=bookOdds[p.book];
+        if(!old||Number(p.price)>old)bookOdds[p.book]=Number(p.price);
+      });
+      const bestEntry=Object.entries(bookOdds).sort((a,b)=>b[1]-a[1])[0];
+      outcomes.forEach(outcome=>{
+        const best=bestEntry?bestEntry[1]:0;
+        const bestBook=bestEntry?bestEntry[0]:"";
+        const probability=probabilities[outcome]||0;
+        const ev=best>1?(best*probability-1)*100:-100;
+        output.push({
+          event,m,market:items[0].market,line:items[0].point,
+          outcome,probability,bookOdds,best,bestBook,ev,
+          groupKey:key
+        });
+      });
+    });
   });
- }
-
- ctx.fillStyle="#8294aa";
- const first=new Date(points[0].time);
- const last=new Date(points[points.length-1].time);
-
- ctx.fillText(first.toLocaleString(),left,h-9);
-
- const lastLabel=last.toLocaleString();
- ctx.fillText(
-  lastLabel,
-  Math.max(left,w-ctx.measureText(lastLabel).width-right),
-  h-9
- );
-
- function pointer(event){
-  const bounds=canvas.getBoundingClientRect();
-  const mx=event.clientX-bounds.left;
-  const ratio=Math.max(0,Math.min(1,(mx-left)/cw));
-  const index=points.length===1?0:Math.round(ratio*(points.length-1));
-  const p=points[index];
-
-  const px=x(index),py=y(p.price);
-
-  ctx.beginPath();
-  ctx.arc(px,py,7,0,Math.PI*2);
-  ctx.strokeStyle="#ffffff";
-  ctx.lineWidth=1.5;
-  ctx.stroke();
-
-  tooltip.style.display="block";
-  tooltip.innerHTML=
-   "<b>"+safe(priceLabel)+"</b><br>"+
-   "Time: "+safe(date(p.time))+"<br>"+
-   "Odds: <b>"+fmt(p.price)+"</b>";
-
-  const box=canvas.parentElement.getBoundingClientRect();
-  let tx=event.clientX-box.left+12;
-  let ty=event.clientY-box.top-10;
-
-  tooltip.style.left=Math.min(tx,box.width-205)+"px";
-  tooltip.style.top=Math.max(4,ty)+"px";
- }
-
- canvas.onmousemove=pointer;
- canvas.onmouseleave=()=>{
-  tooltip.style.display="none";
-  drawChart(canvas,points,tooltip,priceLabel);
- };
+  return output.sort((a,b)=>b.ev-a.ev);
 }
-
-function marketLabel(v){
- return ({
-  h2h:"H2H",
-  totals:"TOTALS",
-  spreads:"ASIAN HANDICAP"
- })[v]||v;
+function populateFilters(){
+  const leagues=[...new Set(events.map(e=>e.latest.competition).filter(Boolean))].sort();
+  const matches=[...new Set(events.map(e=>e.latest.home+" vs "+e.latest.away))].sort();
+  const keepLeague=$("league").value,keepMatch=$("matchFilter").value;
+  $("league").innerHTML='<option value="">All leagues</option>'+leagues.map(x=>`<option>${esc(x)}</option>`).join("");
+  $("matchFilter").innerHTML='<option value="">All matches</option>'+matches.map(x=>`<option>${esc(x)}</option>`).join("");
+  $("league").value=keepLeague;$("matchFilter").value=keepMatch;
+  const keepBook=$("targetBook").value;
+  $("targetBook").innerHTML='<option value="__BEST__">★ Best available</option>'+
+    bookmakerNames.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  if(bookmakerNames.includes(keepBook))$("targetBook").value=keepBook;
 }
-
+function selectedPrice(row){
+  const book=$("targetBook").value;
+  if(book==="__BEST__")return {price:row.best,book:row.bestBook};
+  const price=row.bookOdds[book];
+  return {price:price||0,book};
+}
+function filterRows(){
+  const q=$("search").value.toLowerCase().trim();
+  const league=$("league").value,market=$("market").value;
+  const match=$("matchFilter").value,date=$("dateFilter").value;
+  visibleRows=allRows.filter(r=>{
+    const m=r.m,full=(m.home+" "+m.away+" "+m.competition+" "+r.outcome).toLowerCase();
+    const d=dateKey(m.commence_time),now=new Date(),today=dateKey(now);
+    const tomorrowDate=new Date(now);tomorrowDate.setDate(now.getDate()+1);
+    const tomorrow=dateKey(tomorrowDate);
+    const selected=selectedPrice(r);
+    return (!q||full.includes(q))&&(!league||m.competition===league)&&
+      (!market||r.market===market)&&(!match||(m.home+" vs "+m.away)===match)&&
+      (!date||(date==="today"&&d===today)||(date==="tomorrow"&&d===tomorrow))&&
+      selected.price>1;
+  });
+  visibleRows.sort((a,b)=>{
+    const pa=selectedPrice(a),pb=selectedPrice(b);
+    const eva=pa.price>1?(pa.price*a.probability-1)*100:-999;
+    const evb=pb.price>1?(pb.price*b.probability-1)*100:-999;
+    return evb-eva;
+  });
+  page=1;render();
+}
+function shortBook(name){
+  const words=String(name).split(/[\s_-]+/);
+  return words.length>1?words.map(w=>w[0]).join("").slice(0,3).toUpperCase():name.slice(0,3).toUpperCase();
+}
 function render(){
- const q=$("search").value.toLowerCase().trim();
- const country=$("country").value;
- const status=$("status").value;
- const list=$("matches");
-
- list.innerHTML="";
-
- const filtered=groups.filter(g=>{
-  const m=g.latest;
-  const home=m.home||m.home_team||"";
-  const away=m.away||m.away_team||"";
-  const cn=m._countryCode||"";
-  const countryLabel=m._countryLabel||"";
-  const matchStatus=m.status||"PREMATCH";
-
-  return (!q||[home,away,m.competition,countryLabel].join(" ").toLowerCase().includes(q))
-   &&(!country||cn===country)
-   &&(!status||matchStatus===status);
- });
-
- if(!filtered.length){
-  list.innerHTML='<div class="empty">No matches found for these filters.</div>';
-  return;
- }
-
- filtered.forEach(group=>{
-  const m=group.latest;
-  const items=group.items;
-  const prices=m.prices||[];
-
-  const home=m.home||m.home_team||"Not available";
-  const away=m.away||m.away_team||"Not available";
-  const books=new Set(prices.map(p=>p.book_key)).size;
-  const odds=quickOdds(prices,home,away);
-
-  const card=document.createElement("article");
-  card.className="match";
-
-  const biggestDrop=prices.map(p=>{
-   const prev=getPrevious(items,p);
-   return prev&&prev>p.price?((prev-p.price)/prev*100):0;
-  }).reduce((a,b)=>Math.max(a,b),0);
-
-  card.innerHTML=`
-   <div class="match-top">
-    <div>
-     <div class="league">${safe(m._countryLabel||"—")} · ${safe(m.competition||"Competition")}</div>
-     <div class="teams">${safe(home)} <span style="color:#6e8299">vs</span> ${safe(away)}</div>
-     <div class="match-time">${safe(date(m.commence_time))} · ${books} bookmakers</div>
-    </div>
-
-    <div class="odds">
-     ${odds.map(o=>`
-      <div class="odd">
-       <label>${o[0]}</label>
-       <strong>${o[1]?fmt(o[1]):"—"}</strong>
-      </div>
-     `).join("")}
-    </div>
-
-    <div class="match-meta">
-     <span class="status ${(m.status||"PREMATCH")==="LIVE"?"live":""}">${safe(m.status||"PREMATCH")}</span>
-     ${biggestDrop>0?`<div class="movement down">↓ ${biggestDrop.toFixed(1)}% max drop</div>`:""}
-     <div class="open">＋ OPEN DASHBOARD</div>
-    </div>
-   </div>
-
-   <div class="details">
-    <div class="chart-toolbar">
-     <span class="chart-title">ODDS MOVEMENT CHART</span>
-     <select class="market">
-      <option value="h2h">H2H</option>
-      <option value="totals">TOTALS</option>
-      <option value="spreads">ASIAN HANDICAP</option>
-     </select>
-     <select class="selection"></select>
-     <select class="book"></select>
-    </div>
-
-    <div class="chart-box">
-     <div class="tooltip"></div>
-     <canvas></canvas>
-     <div class="chart-note">Move your cursor over the chart to see the exact timestamp and odds.</div>
-    </div>
-
-    <div class="price-table">
-     <table>
-      <thead>
-       <tr>
-        <th>BOOKMAKER</th>
-        <th>MARKET</th>
-        <th>SELECTION / LINE</th>
-        <th>PREVIOUS</th>
-        <th>CURRENT</th>
-        <th>CHANGE</th>
-       </tr>
-      </thead>
-      <tbody></tbody>
-     </table>
-    </div>
-   </div>
-  `;
-
-  const market=card.querySelector(".market");
-  const selection=card.querySelector(".selection");
-  const book=card.querySelector(".book");
-  const canvas=card.querySelector("canvas");
-  const tooltip=card.querySelector(".tooltip");
-
-  function available(marketKey){
-   return prices.filter(p=>p.market===marketKey);
-  }
-
-  function updateSelections(){
-   const selectedMarket=market.value;
-
-   const opts=[...new Map(
-    available(selectedMarket).map(p=>[
-     p.selection+"|"+p.point+"|"+(p.description||""),
-     {
-      value:p.selection+"|"+p.point+"|"+(p.description||""),
-      label:p.selection+
-       (p.point!==null&&p.point!==undefined?" "+p.point:"")+
-       (p.description?" · "+p.description:"")
-     }
-    ])
-   ).values()];
-
-   selection.innerHTML="";
-   opts.forEach(o=>selection.add(new Option(o.label,o.value)));
-   updateBooks();
-  }
-
-  function updateBooks(){
-   const parts=(selection.value||"").split("|");
-
-   const matching=available(market.value).filter(p=>
-    p.selection===parts[0]&&
-    String(p.point)===String(parts[1])&&
-    String(p.description||"")===String(parts[2]||"")
-   );
-
-   const opts=[...new Map(
-    matching.map(p=>[p.book_key,{value:p.book_key,label:p.book}])
-   ).values()];
-
-   book.innerHTML="";
-   opts.forEach(o=>book.add(new Option(o.label,o.value)));
-   updateChart();
-  }
-
-  function selectedPrice(){
-   const parts=(selection.value||"").split("|");
-
-   return available(market.value).find(p=>
-    p.selection===parts[0]&&
-    String(p.point)===String(parts[1])&&
-    String(p.description||"")===String(parts[2]||"")&&
-    p.book_key===book.value
-   );
-  }
-
-  function updateChart(){
-   const p=selectedPrice();
-   const points=p?getHistory(items,p):[];
-
-   const label=p
-    ?`${p.book} · ${marketLabel(p.market)} · ${p.selection} ${p.point??""}`
-    :"No selection";
-
-   drawChart(canvas,points,tooltip,label);
-   updateTable();
-  }
-
-  function updateTable(){
-   const body=card.querySelector("tbody");
-   body.innerHTML="";
-
-   const parts=(selection.value||"").split("|");
-
-   const rows=available(market.value).filter(p=>
-    p.selection===parts[0]&&
-    String(p.point)===String(parts[1])&&
-    String(p.description||"")===String(parts[2]||"")
-   );
-
-   rows.sort((a,b)=>a.price-b.price);
-
-   rows.forEach(p=>{
-    const previous=getPrevious(items,p);
-    const pct=previous?((p.price-previous)/previous)*100:null;
-    const cls=pct===null?"":pct<0?"down":"up";
-    const line=p.point!==null&&p.point!==undefined?" "+p.point:"";
-
-    const tr=document.createElement("tr");
-
-    tr.innerHTML=`
-     <td>${safe(p.book)}</td>
-     <td>${safe(marketLabel(p.market))}</td>
-     <td>${safe(p.selection+line)}</td>
-     <td>${previous?fmt(previous):"—"}</td>
-     <td class="price">${fmt(p.price)}</td>
-     <td class="${cls}">${pct===null?"—":(pct>0?"+":"")+pct.toFixed(1)+"%"}</td>
-    `;
-
-    body.appendChild(tr);
-   });
-
-   if(!rows.length){
-    body.innerHTML='<tr><td colspan="6">No odds available.</td></tr>';
-   }
-  }
-
-  market.addEventListener("change",updateSelections);
-  selection.addEventListener("change",updateBooks);
-  book.addEventListener("change",updateChart);
-
-  card.querySelector(".match-top").addEventListener("click",()=>{
-   card.classList.toggle("expanded");
-
-   card.querySelector(".open").textContent=
-    card.classList.contains("expanded")
-     ?"− CLOSE DASHBOARD"
-     :"＋ OPEN DASHBOARD";
-
-   if(card.classList.contains("expanded")){
-    setTimeout(updateChart,50);
-   }
+  const head=$("headRow");
+  [...head.querySelectorAll(".dynamic-book")].forEach(x=>x.remove());
+  bookmakerNames.forEach(book=>{
+    const th=document.createElement("th");
+    th.className="book-head dynamic-book";
+    th.innerHTML=`<div class="book-logo">${esc(shortBook(book))}</div><div class="book-name" title="${esc(book)}">${esc(book)}</div>`;
+    head.appendChild(th);
   });
-
-  updateSelections();
-  list.appendChild(card);
- });
+  const start=(page-1)*PAGE_SIZE,items=visibleRows.slice(start,start+PAGE_SIZE);
+  const pages=Math.max(1,Math.ceil(visibleRows.length/PAGE_SIZE));
+  $("pageInfo").textContent=page+" / "+pages;
+  $("prev").disabled=page<=1;$("next").disabled=page>=pages;
+  if(!items.length){
+    $("rows").innerHTML=`<tr><td colspan="${7+bookmakerNames.length}" class="empty"><strong>No matching odds</strong>Try changing your filters or selected bookmaker.</td></tr>`;
+    return;
+  }
+  $("rows").innerHTML=items.map(r=>{
+    const selected=selectedPrice(r);
+    const ev=(selected.price*r.probability-1)*100;
+    const date=new Date(r.m.commence_time);
+    const dateText=isNaN(date)?"":date.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+    const line=r.line===null||r.line===undefined?"—":esc(r.line);
+    const hit=(r.probability*100).toFixed(1)+"%";
+    const live=r.m.status==="LIVE";
+    const bookCells=bookmakerNames.map(book=>{
+      const price=r.bookOdds[book];
+      const isBest=price&&price===Math.max(...Object.values(r.bookOdds));
+      return `<td class="book-cell ${isBest?"best":""}">${price?fmt(price):"—"}</td>`;
+    }).join("");
+    return `<tr>
+      <td class="game">${esc(r.m.home)} vs ${esc(r.m.away)}
+        <small>${esc(r.m.country||"")} · ${esc(r.m.competition||"")}<br>${esc(dateText)} ${live?'<span class="status live">LIVE</span>':''}</small>
+      </td>
+      <td class="bet">${esc(r.outcome)}</td>
+      <td class="line">${line}</td>
+      <td class="market">${esc(marketName(r.market))}</td>
+      <td class="target-odd">${fmt(selected.price)}<small>${esc(selected.book)}</small></td>
+      <td><span class="ev ${ev<0?"negative":""}">${ev>=0?"+":""}${ev.toFixed(1)}%</span></td>
+      <td class="hit">${hit}</td>
+      ${bookCells}
+    </tr>`;
+  }).join("");
+  $("notice").textContent=`NEXUS ODDS · ${visibleRows.length} market lines · ${snapshots.length} recorded snapshots · Updated ${new Date().toLocaleTimeString()}`;
 }
-
 async function loadData(){
- $("refresh").textContent="LOADING...";
-
- try{
-  const response=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
-
-  if(!response.ok)throw new Error("HTTP "+response.status);
-
-  const data=await response.json();
-  const rawSnapshots=Array.isArray(data)?data:(data.snapshots||[]);
-
-  // Filter data BEFORE calculating stats or displaying matches.
-  snapshots=rawSnapshots
-   .filter(isAllowedSnapshot)
-   .map(s=>{
-    const code=countryCodeOf(s);
-    return {
-     ...s,
-     _countryCode:code,
-     _countryLabel:COUNTRY_NAMES[code]
-    };
-   });
-
-  groups=getGroups(snapshots);
-
-  const books=new Set();
-
-  snapshots.forEach(s=>(s.prices||[]).forEach(p=>{
-   if(p.book_key)books.add(p.book_key);
-  }));
-
-  $("matchCount").textContent=groups.length;
-  $("snapshotCount").textContent=snapshots.length;
-  $("bookCount").textContent=books.size;
-
-  const latest=snapshots.reduce(
-   (a,b)=>!a||new Date(b.timestamp)>new Date(a.timestamp)?b:a,
-   null
-  );
-
-  $("lastUpdate").textContent=
-   latest?new Date(latest.timestamp).toLocaleTimeString():"—";
-
-  $("updateText").textContent=
-   "Updated: "+new Date().toLocaleString()+
-   " · Football only · 10-country whitelist";
-
-  buildCountries();
-  render();
-
- }catch(error){
-  $("matches").innerHTML=
-   '<div class="empty"><b>DATA CONNECTION ERROR</b><br>'+
-   safe(error.message)+
-   '<br>Check data/odds_history.json and GitHub Pages.</div>';
-
-  $("updateText").textContent="Could not load market data.";
-
- }finally{
-  $("refresh").textContent="↻ REFRESH";
- }
+  $("refresh").textContent="…";
+  try{
+    const response=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    snapshots=Array.isArray(data)?data:(data.snapshots||[]);
+    events=latestEvents(snapshots);
+    bookmakerNames=[...new Set(snapshots.flatMap(s=>(s.prices||[]).map(p=>p.book).filter(Boolean)))].sort();
+    allRows=makeRows();
+    populateFilters();
+    filterRows();
+  }catch(error){
+    $("rows").innerHTML=`<tr><td colspan="10" class="empty"><strong>Could not load odds history</strong>${esc(error.message)}<br>Check data/odds_history.json</td></tr>`;
+    $("notice").textContent="NEXUS ODDS · DATA CONNECTION ERROR";
+  }finally{$("refresh").textContent="↻";}
 }
-
+["targetBook","league","market","matchFilter","dateFilter"].forEach(id=>$(id).addEventListener("change",filterRows));
+$("search").addEventListener("input",filterRows);
 $("refresh").addEventListener("click",loadData);
-$("search").addEventListener("input",render);
-$("country").addEventListener("change",render);
-$("status").addEventListener("change",render);
-
+$("prev").addEventListener("click",()=>{if(page>1){page--;render();}});
+$("next").addEventListener("click",()=>{if(page<Math.ceil(visibleRows.length/PAGE_SIZE)){page++;render();}});
+$("pause").addEventListener("click",()=>{
+  paused=!paused;$("pause").textContent=paused?"Ⅱ Paused":"▷ Live";
+  $("pause").classList.toggle("active",!paused);
+});
+$("filters").addEventListener("click",()=>{
+  const bar=$("league").closest(".control");
+  bar.style.display=bar.style.display==="none"?"flex":"none";
+  $("market").closest(".control").style.display=bar.style.display;
+  $("matchFilter").closest(".control").style.display=bar.style.display;
+  $("dateFilter").closest(".control").style.display=bar.style.display;
+});
+$("learn").addEventListener("click",()=>{
+  alert("NEXUS EDGE: +EV compares the selected bookmaker price with the no-vig consensus probability calculated from the available bookmaker odds. % TO HIT is an estimate from that same market consensus, not a guaranteed result.");
+});
 loadData();
-setInterval(loadData,60000);
+setInterval(()=>{if(!paused)loadData();},60000);
 </script>
 </body>
 </html>
