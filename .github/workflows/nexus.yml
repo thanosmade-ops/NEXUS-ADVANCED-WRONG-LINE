@@ -1,3 +1,4 @@
+
 name: NEXUS MARKET FLOW
 
 on:
@@ -17,6 +18,7 @@ concurrency:
 jobs:
   scanner:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     environment:
       name: github-pages
@@ -59,7 +61,7 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Update NEXUS odds history"
-            git push
+            git push origin HEAD:main
           else
             echo "No data changes to save."
           fi
@@ -67,10 +69,18 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare website
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          cp data/odds_history.json _site/data/odds_history.json
+          touch _site/.nojekyll
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy website
         id: deployment
