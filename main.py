@@ -1,3 +1,4 @@
+
 import os
 import re
 import json
@@ -35,6 +36,10 @@ MAX_COMPARISON_AGE_HOURS = 6
 ALERT_COOLDOWN_HOURS = 6
 MAX_HISTORY_SNAPSHOTS = 4000
 PRICE_BASELINE_DAYS = 7
+
+# API budget
+MAX_CREDITS_PER_RUN = 12
+EXPECTED_CREDITS_PER_COMPETITION = 3
 
 COUNTRIES = {
     "CM": ["cameroon"],
@@ -109,15 +114,16 @@ def save_json(path, value):
 
 def load_state():
     state = load_json(STATE_FILE, {})
+
     if not isinstance(state, dict):
         state = {}
 
     state.setdefault("prices", {})
     state.setdefault("alerts", {})
-    state.setdefault("competition_cursor", 0)
 
     if not isinstance(state["prices"], dict):
         state["prices"] = {}
+
     if not isinstance(state["alerts"], dict):
         state["alerts"] = {}
 
@@ -146,11 +152,15 @@ def api_get(path, params=None, allow_unsupported=False):
         timeout=40,
     )
 
+    remaining = response.headers.get("x-requests-remaining", "?")
+    used = response.headers.get("x-requests-used", "?")
+    last = response.headers.get("x-requests-last", "?")
+
     LOG.info(
         "API credits: remaining=%s | used=%s | last=%s",
-        response.headers.get("x-requests-remaining", "?"),
-        response.headers.get("x-requests-used", "?"),
-        response.headers.get("x-requests-last", "?"),
+        remaining,
+        used,
+        last,
     )
 
     if response.status_code == 401:
@@ -161,7 +171,7 @@ def api_get(path, params=None, allow_unsupported=False):
 
     if allow_unsupported and response.status_code in (404, 422):
         LOG.warning(
-            "Endpoint/competition unavailable: %s | HTTP %s",
+            "Competition unavailable: %s | HTTP %s",
             path,
             response.status_code,
         )
@@ -220,6 +230,7 @@ def get_allowed_competitions():
             continue
 
         country = identify_country(sport)
+
         if not country or key in seen:
             continue
 
@@ -232,6 +243,7 @@ def get_allowed_competitions():
             "country_name": COUNTRY_NAMES.get(country, country),
             "active": bool(sport.get("active", False)),
         }
+
         matching.append(item)
 
         if item["active"]:
@@ -250,26 +262,8 @@ def get_allowed_competitions():
             item["active"],
         )
 
-    # Only scan active competitions. Inactive catalog entries
-    # are not useful for live odds requests.
     active.sort(key=lambda item: (item["country"], item["key"]))
     return active
-
-
-def choose_competition(competitions, state):
-    if not competitions:
-        return None
-
-    try:
-        cursor = int(state.get("competition_cursor", 0))
-    except (TypeError, ValueError):
-        cursor = 0
-
-    cursor %= len(competitions)
-    selected = competitions[cursor]
-    state["competition_cursor"] = (cursor + 1) % len(competitions)
-
-    return selected
 
 
 # =========================================================
@@ -291,9 +285,11 @@ def telegram(message):
         },
         timeout=30,
     )
+
     response.raise_for_status()
 
     result = response.json()
+
     if not result.get("ok"):
         raise RuntimeError(f"Telegram error: {result}")
 
@@ -326,11 +322,14 @@ def get_market_rows(event):
 
                 if not isinstance(price, (int, float)):
                     continue
+
                 if price <= 1 or not name:
                     continue
 
                 point = outcome.get("point")
-                description = str(outcome.get("description") or "").strip()
+                description = str(
+                    outcome.get("description") or ""
+                ).strip()
 
                 rows.append({
                     "book": book_name,
@@ -375,13 +374,12 @@ def save_snapshot(event, competition, rows, history):
     now = utc_now()
     commence = parse_time(event.get("commence_time"))
 
-    if commence and commence <= now:
-        status = "LIVE"
-    else:
-        status = "PREMATCH"
+    status = (
+        "LIVE"
+        if commence and commence <= now
+        else "PREMATCH"
+    )
 
-    # The website reads home, away, book and selection.
-    # Keep these exact field names in every snapshot.
     snapshot = {
         "timestamp": now.isoformat(),
         "event_id": str(event.get("id") or ""),
@@ -443,7 +441,9 @@ def detect_movements(event, competition, rows, state):
                     if timedelta(0) <= age <= timedelta(
                         hours=MAX_COMPARISON_AGE_HOURS
                     ):
-                        drop = ((old_price - row["price"]) / old_price) * 100
+                        drop = (
+                            (old_price - row["price"]) / old_price
+                        ) * 100
 
                         if drop >= MIN_DROP_PERCENT:
                             movements.append({
@@ -459,9 +459,9 @@ def detect_movements(event, competition, rows, state):
                 "timestamp": now.isoformat(),
             }
 
-        # Count unique bookmaker keys, not display names.
         unique_books = {
-            movement["book_key"] for movement in movements
+            movement["book_key"]
+            for movement in movements
         }
 
         if len(unique_books) < MIN_MOVING_BOOKMAKERS:
@@ -481,6 +481,7 @@ def detect_movements(event, competition, rows, state):
         )
 
         line = ""
+
         if representative["point"] is not None:
             line = f'\nLine: {representative["point"]}'
 
@@ -529,77 +530,113 @@ def run():
         MAX_COMPARISON_AGE_HOURS,
     )
 
+    if not API_KEY:
+        raise RuntimeError("Missing ODDS_API_KEY GitHub Secret.")
+
     state = load_state()
     history = load_history()
     competitions = get_allowed_competitions()
 
     if not competitions:
-        LOG.warning(
-            "No active competitions found for the configured countries."
-        )
+        LOG.warning("No active competitions found.")
         save_json(STATE_FILE, state)
         save_json(HISTORY_FILE, history)
         return
 
-    competition = choose_competition(competitions, state)
-
-    LOG.info(
-        "Scanning competition: %s (%s) | %s",
-        competition["title"],
-        competition["country"],
-        competition["key"],
-    )
-
-    events = api_get(
-        f'/sports/{competition["key"]}/odds',
-        {
-            "regions": REGIONS,
-            "markets": MARKETS,
-            "oddsFormat": "decimal",
-            "dateFormat": "iso",
-        },
-        allow_unsupported=True,
-    )
-
-    if not isinstance(events, list):
-        events = []
-
-    LOG.info("Events received: %d", len(events))
+    LOG.info("Full scan: %d active competitions", len(competitions))
 
     all_alerts = []
     prematch_count = 0
     live_count = 0
     snapshots_added = 0
+    competitions_scanned = 0
+    events_total = 0
     now = utc_now()
 
-    for event in events:
-        commence = parse_time(event.get("commence_time"))
-
-        if commence and commence <= now:
-            live_count += 1
-        else:
-            prematch_count += 1
-
-        rows = get_market_rows(event)
-
-        if not rows:
-            continue
-
-        save_snapshot(event, competition, rows, history)
-        snapshots_added += 1
+    # Scan all available competitions, but cap the estimated
+    # per-run API usage to protect the monthly quota.
+    for competition in competitions:
+        if (
+            competitions_scanned * EXPECTED_CREDITS_PER_COMPETITION
+            >= MAX_CREDITS_PER_RUN
+        ):
+            LOG.warning(
+                "API budget reached. Remaining competitions skipped."
+            )
+            break
 
         LOG.info(
-            "Snapshot: %s vs %s | prices=%d | bookmakers=%d | markets=%s",
-            event.get("home_team", "?"),
-            event.get("away_team", "?"),
-            len(rows),
-            len({row["book_key"] for row in rows}),
-            ",".join(sorted({row["market"] for row in rows})),
+            "Scanning: %s (%s) | %s",
+            competition["title"],
+            competition["country"],
+            competition["key"],
         )
 
-        all_alerts.extend(
-            detect_movements(event, competition, rows, state)
+        try:
+            events = api_get(
+                f'/sports/{competition["key"]}/odds',
+                {
+                    "regions": REGIONS,
+                    "markets": MARKETS,
+                    "oddsFormat": "decimal",
+                    "dateFormat": "iso",
+                },
+                allow_unsupported=True,
+            )
+        except Exception:
+            LOG.exception(
+                "Competition scan failed: %s",
+                competition["title"],
+            )
+            continue
+
+        if not isinstance(events, list):
+            events = []
+
+        competitions_scanned += 1
+        events_total += len(events)
+
+        LOG.info(
+            "Events received from %s: %d",
+            competition["title"],
+            len(events),
         )
+
+        for event in events:
+            commence = parse_time(event.get("commence_time"))
+
+            if commence and commence <= now:
+                live_count += 1
+            else:
+                prematch_count += 1
+
+            rows = get_market_rows(event)
+
+            if not rows:
+                continue
+
+            save_snapshot(event, competition, rows, history)
+            snapshots_added += 1
+
+            LOG.info(
+                "Snapshot: %s vs %s | prices=%d | bookmakers=%d | markets=%s",
+                event.get("home_team", "?"),
+                event.get("away_team", "?"),
+                len(rows),
+                len({row["book_key"] for row in rows}),
+                ",".join(sorted({
+                    row["market"] for row in rows
+                })),
+            )
+
+            all_alerts.extend(
+                detect_movements(
+                    event,
+                    competition,
+                    rows,
+                    state,
+                )
+            )
 
     all_alerts.sort(
         key=lambda item: item["priority"],
@@ -618,16 +655,20 @@ def run():
 
         if (
             previous_time
-            and now - previous_time < timedelta(hours=ALERT_COOLDOWN_HOURS)
+            and now - previous_time
+            < timedelta(hours=ALERT_COOLDOWN_HOURS)
         ):
             continue
 
-        telegram(alert["message"])
-        state["alerts"][key] = now.isoformat()
-        sent += 1
+        try:
+            telegram(alert["message"])
+            state["alerts"][key] = now.isoformat()
+            sent += 1
+        except Exception:
+            LOG.exception("Telegram alert failed")
 
-    # Keep only recent price baselines.
     cutoff = now - timedelta(days=PRICE_BASELINE_DAYS)
+
     state["prices"] = {
         key: value
         for key, value in state["prices"].items()
@@ -650,8 +691,8 @@ def run():
     LOG.info("----------------------------------------")
     LOG.info("NEXUS FINISHED")
     LOG.info("Active competitions in catalog: %d", len(competitions))
-    LOG.info("Competition scanned: %s", competition["title"])
-    LOG.info("Events received: %d", len(events))
+    LOG.info("Competitions scanned: %d", competitions_scanned)
+    LOG.info("Events received: %d", events_total)
     LOG.info("Prematch events: %d", prematch_count)
     LOG.info("Live events: %d", live_count)
     LOG.info("Website history snapshots added: %d", snapshots_added)
