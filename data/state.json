@@ -1338,122 +1338,6 @@
   },
   "competition_cursor": 0,
   "prices": {
-    "299d960154a50715d7095f413f6a9770|h2h|None|AEK Athens||unibet_fr": {
-      "price": 1.09,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||winamax_fr": {
-      "price": 170.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||betsson": {
-      "price": 46.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||winamax_de": {
-      "price": 170.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||unibet_fr": {
-      "price": 35.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||nordicbet": {
-      "price": 51.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||coolbet": {
-      "price": 50.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||betclic_fr": {
-      "price": 90.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||winamax_fr": {
-      "price": 38.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||betsson": {
-      "price": 19.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||winamax_de": {
-      "price": 38.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||unibet_fr": {
-      "price": 5.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||nordicbet": {
-      "price": 19.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||coolbet": {
-      "price": 18.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||betclic_fr": {
-      "price": 6.9,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||leovegas_se": {
-      "price": 2.02,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||unibet_se": {
-      "price": 2.07,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||betsson": {
-      "price": 1.9,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||pmu_fr": {
-      "price": 1.93,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||nordicbet": {
-      "price": 1.9,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||coolbet": {
-      "price": 1.94,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||unibet_nl": {
-      "price": 2.07,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||leovegas_se": {
-      "price": 1.57,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||unibet_se": {
-      "price": 1.65,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||betsson": {
-      "price": 1.8,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||pmu_fr": {
-      "price": 1.51,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||nordicbet": {
-      "price": 1.8,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||coolbet": {
-      "price": 1.8,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||unibet_nl": {
-      "price": 1.65,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
     "c2d02cf9298ecd38b3a1cb65e0363ec8|h2h|None|Levadiakos||unibet_fr": {
       "price": 2.2,
       "timestamp": "2026-12-19T12:36:51.337058+00:00"
@@ -4270,38 +4154,6 @@
       "price": 2.15,
       "timestamp": "2026-12-19T00:44:58.391162+00:00"
     },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||sport888": {
-      "price": 151.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||williamhill": {
-      "price": 151.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||sport888": {
-      "price": 41.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||williamhill": {
-      "price": 41.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||pinnacle": {
-      "price": 2.05,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Over||tipico_de": {
-      "price": 1.85,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||pinnacle": {
-      "price": 1.8,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|totals|2.5|Under||tipico_de": {
-      "price": 1.8,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
     "c2d02cf9298ecd38b3a1cb65e0363ec8|h2h|None|Levadiakos||codere_it": {
       "price": 2.36,
       "timestamp": "2026-12-19T12:36:51.337058+00:00"
@@ -6294,18 +6146,6 @@
       "price": 1.4,
       "timestamp": "2026-12-19T06:40:59.266364+00:00"
     },
-    "299d960154a50715d7095f413f6a9770|h2h|None|AEK Athens||betfair_ex_eu": {
-      "price": 1.01,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Atromitos Athens||betfair_ex_eu": {
-      "price": 210.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|h2h|None|Draw||betfair_ex_eu": {
-      "price": 65.0,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
     "4458ac886f839280934619191faf76be|h2h|None|Olympiakos Piraeus||betfair_ex_eu": {
       "price": 1.09,
       "timestamp": "2026-12-20T12:39:43.048321+00:00"
@@ -7530,22 +7370,6 @@
       "price": 1.81,
       "timestamp": "2026-12-19T06:40:59.266364+00:00"
     },
-    "299d960154a50715d7095f413f6a9770|spreads|-2.0|AEK Athens||coolbet": {
-      "price": 1.33,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|spreads|2.0|Atromitos Athens||coolbet": {
-      "price": 3.25,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|spreads|-0.25|AEK Athens||pinnacle": {
-      "price": 2.31,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
-    "299d960154a50715d7095f413f6a9770|spreads|0.25|Atromitos Athens||pinnacle": {
-      "price": 1.65,
-      "timestamp": "2026-12-16T18:36:59.701458+00:00"
-    },
     "c2d02cf9298ecd38b3a1cb65e0363ec8|spreads|-0.25|Levadiakos||betonlineag": {
       "price": 2.1,
       "timestamp": "2026-12-19T12:36:51.337058+00:00"
@@ -7577,14 +7401,6 @@
     "76c434b093cf6163bba4f0ae684cf239|h2h|None|Draw||pinnacle": {
       "price": 2.9,
       "timestamp": "2026-12-19T18:30:07.391953+00:00"
-    },
-    "76c434b093cf6163bba4f0ae684cf239|totals|2.25|Over||pinnacle": {
-      "price": 1.83,
-      "timestamp": "2026-12-16T18:36:59.703007+00:00"
-    },
-    "76c434b093cf6163bba4f0ae684cf239|totals|2.25|Under||pinnacle": {
-      "price": 2.0,
-      "timestamp": "2026-12-16T18:36:59.703007+00:00"
     },
     "76c434b093cf6163bba4f0ae684cf239|spreads|-0.25|AE Kifisia FC||pinnacle": {
       "price": 1.8,
